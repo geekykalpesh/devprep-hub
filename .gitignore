@@ -1,0 +1,23 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Build artifacts (for future tooling)
+node_modules/
+dist/
+build/
+_site/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
