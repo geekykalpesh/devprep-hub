@@ -2,7 +2,7 @@ export const CATEGORIES = [
   {
     id: "frontend",
     name: "Frontend",
-    subjects: ["html-css", "javascript", "typescript", "react"],
+    subjects: ["html-css", "javascript", "typescript", "react", "react-native"],
   },
   {
     id: "backend",
@@ -54,6 +54,13 @@ export const SUBJECTS = [
     icon: "Atom",
     color: "from-sky-400 to-indigo-500",
     description: "JSX, Virtual DOM reconciliation, props & state, useState, and useEffect.",
+  },
+  {
+    id: "react-native",
+    name: "React Native",
+    icon: "Smartphone",
+    color: "from-cyan-400 to-blue-600",
+    description: "Cross-platform mobile apps, Native Components, Metro, Fabric architecture, and Navigation.",
   },
   {
     id: "nodejs",
