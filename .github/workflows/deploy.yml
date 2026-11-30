@@ -22,12 +22,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Assemble GitHub Pages site artifact
-        run: |
-          mkdir -p _site
-          cp -r website/* _site/
-          cp -r docs _site/docs
-          touch _site/.nojekyll
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Vite React app
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -35,7 +40,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     environment:

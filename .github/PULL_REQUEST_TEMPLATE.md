@@ -1,38 +1,16 @@
 # Pull Request
 
-## Contribution Summary
+- **Title:** <!-- e.g., feat(javascript): add Async/Await visualizer and notes -->
+- **Contributor:** <!-- Kalpesh / Kartik -->
+- **Subject / Area:** <!-- e.g., JavaScript, React, Node.js, UI/Visualizer -->
 
-- **Contribution Title:** <!-- e.g., Add JavaScript Closures & Promises notes -->
-- **Contributor Name:** <!-- Kalpesh / Kartik -->
-- **Subject:** <!-- e.g., JavaScript, React, Node.js, MongoDB, Authentication -->
-- **Topics Added / Updated:**
-  - <!-- Topic 1 (`docs/.../file.md`) -->
+## Summary of Changes
 
-## Description of Changes
+<!-- Describe what was added or improved. -->
 
-<!-- Briefly describe what was added, updated, or fixed in this PR. -->
+## Checklist
 
-## Content Checklist
-
-- [ ] Followed `docs/TEMPLATE.md` structure
-- [ ] Beginner-friendly explanation included
-- [ ] Practical, working code examples included
-- [ ] Architecture / Mermaid diagram included (where useful)
-- [ ] Interview questions included (Beginner / Intermediate / Advanced)
-- [ ] Registered topic in `website/js/data.js` (if adding a new topic)
-- [ ] No plagiarized content or fabricated references
-
-## Testing & Verification Checklist
-
-- [ ] Tested locally with a local HTTP server
-- [ ] Verified Markdown renders cleanly in the Documentation Reader
-- [ ] Verified code syntax highlighting works
-- [ ] Verified topic appears in Sidebar and Global Search (`Ctrl+K`)
-- [ ] Verified no broken relative links or console errors
-
-## Reviewer Checklist
-
-- [ ] Technical accuracy verified
-- [ ] Explanations are clear and structured
-- [ ] Code examples are clean and accurate
-- [ ] Website navigation and rendering tested
+- [ ] Added Simple Analogy & 30-Second Interview Pitch (for new topics)
+- [ ] Added Beginner / Intermediate / Advanced interview questions
+- [ ] Ran `npm run build` and `npm run lint` locally with zero errors
+- [ ] Tested in Dark and Light modes on desktop and mobile
