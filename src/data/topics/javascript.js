@@ -1,5 +1,85 @@
 export const javascriptTopics = [
   {
+    id: "js-introduction",
+    subjectId: "javascript",
+    title: "Introduction to JavaScript (What is JS & How It Works?)",
+    difficulty: "Beginner",
+    readTime: "4 min",
+    tags: ["javascript", "introduction", "basics", "v8-engine", "execution"],
+    updatedAt: "2026-12-01",
+    simpleAnalogy:
+      "Think of a webpage like a house: HTML is the bricks and walls (structure), CSS is the paint and decorations (styling), and JavaScript is the electricity, plumbing, and smart door locks (behavior and interactivity). Without JS, your website is just a static picture—with JS, buttons click, data loads, and the page comes to life.",
+    interviewPitch:
+      "JavaScript is a high-level, single-threaded, dynamically typed, garbage-collected language with first-class functions and a prototype-based object model. Originally built for web browsers, modern JS runs everywhere—from frontends to backends (Node.js) and mobile apps. It executes synchronous code line-by-line on a single Call Stack, while delegating I/O and timers to the browser or runtime via the Event Loop.",
+    definition:
+      "JavaScript is the standard programming language of the web, responsible for adding dynamic behavior, user interactivity, state management, and network communication to applications.",
+    whyItMatters:
+      "JavaScript is the only programming language that runs natively across all modern web browsers without plugins, making it foundational for any web or full-stack software engineer.",
+    flowSteps: [
+      "JavaScript code loaded by the browser or Node.js runtime",
+      "Parser checks syntax and builds an Abstract Syntax Tree (AST)",
+      "Engine (like Google V8) uses JIT compilation to generate machine code",
+      "Call Stack executes synchronous instructions line-by-line",
+      "Event Loop and Web APIs handle asynchronous tasks (clicks, timers, fetches)",
+    ],
+    codeExample: {
+      title: "Core JavaScript Fundamentals in Action",
+      language: "javascript",
+      code: `// 1. Variables and Dynamic Typing
+let user = "Kartik"; // String
+let score = 95;      // Number
+let isEnrolled = true; // Boolean
+
+// 2. First-Class Functions (Functions can be passed and returned)
+function calculateBonus(baseScore, multiplier = 1.1) {
+  return Math.round(baseScore * multiplier);
+}
+
+// 3. Objects & Arrays
+const student = {
+  name: user,
+  finalScore: calculateBonus(score),
+  skills: ["JavaScript", "HTML", "CSS"],
+  greet() {
+    return \`Hello, I am \${this.name} and my score is \${this.finalScore}!\`;
+  },
+};
+
+console.log(student.greet());
+// Output: Hello, I am Kartik and my score is 105!`,
+    },
+    codeWalkthrough: [
+      "Dynamic Typing: Variables are not locked to a specific type at declaration; their type is determined at runtime by the assigned value.",
+      "First-Class Functions: Functions can take default parameters, return computed values, and be stored inside objects as methods.",
+      "Template Literals: Strings wrapped in backticks (\` \`) allow embedding dynamic expressions directly with \${expression}.",
+    ],
+    commonMistakes: [
+      "Confusing Java and JavaScript—they are two completely different languages with different syntax, runtimes, and use cases (like Car vs. Carpet).",
+      "Assuming JavaScript is purely interpreted and slow—modern engines (V8, SpiderMonkey) compile JavaScript directly to machine code using Just-In-Time (JIT) compilation.",
+      "Blocking the main thread with heavy synchronous loops (e.g. while(true)), which freezes the entire browser tab because JS is single-threaded.",
+    ],
+    interviewQuestions: [
+      {
+        difficulty: "Beginner",
+        question: "What is JavaScript and what makes it unique?",
+        answer:
+          "JavaScript is a high-level, dynamically typed language created to add interactivity to web pages. It is unique because it is the only programming language natively supported by all web browsers, and it utilizes an event-driven, single-threaded execution model.",
+      },
+      {
+        difficulty: "Beginner",
+        question: "What does it mean that JavaScript is 'single-threaded'?",
+        answer:
+          "It means JavaScript has only one Call Stack and can execute only one instruction at any single moment. Long-running asynchronous operations (like network requests and timers) are offloaded to browser Web APIs, preventing the main thread from blocking.",
+      },
+      {
+        difficulty: "Intermediate",
+        question: "How does the V8 JavaScript engine execute JavaScript code?",
+        answer:
+          "V8 parses the source code into an Abstract Syntax Tree (AST), an interpreter (Ignition) produces bytecode, and a JIT optimizing compiler (TurboFan) compiles hot code into native machine code for maximum execution speed.",
+      },
+    ],
+  },
+  {
     id: "js-variables-types",
     subjectId: "javascript",
     title: "Variables and Data Types",
