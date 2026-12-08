@@ -5,6 +5,7 @@ import { mongodbTopics } from "./mongodb";
 import { nodejsTopics } from "./nodejs";
 import { reactTopics } from "./react";
 import { reactNativeTopics } from "./react-native";
+import { sqlTopics } from "./sql";
 
 export const ALL_TOPICS = [
   ...javascriptTopics,
@@ -13,6 +14,7 @@ export const ALL_TOPICS = [
   ...nodejsTopics,
   ...expressTopics,
   ...mongodbTopics,
+  ...sqlTopics,
   ...authenticationTopics,
 ];
 

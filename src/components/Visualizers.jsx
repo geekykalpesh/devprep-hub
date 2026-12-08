@@ -39,12 +39,12 @@ function EventLoopVisualizer() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-medium text-indigo-600 dark:text-sky-400">{current.label}</p>
+        <p className="text-sm font-medium text-black dark:text-white">{current.label}</p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setStep((s) => (s + 1) % STEPS.length)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black hover:opacity-85 text-xs font-medium cursor-pointer transition-opacity"
           >
             <Play className="w-3.5 h-3.5" />
             {step === STEPS.length - 1 ? "Restart" : "Next Step"}
@@ -52,7 +52,7 @@ function EventLoopVisualizer() {
           <button
             type="button"
             onClick={() => setStep(0)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-black/20 dark:border-white/25 text-black dark:text-white text-xs cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -60,43 +60,43 @@ function EventLoopVisualizer() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-        <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
-          <div className="font-semibold text-slate-500 uppercase mb-2">Call Stack</div>
+        <div className="p-3 rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-black">
+          <div className="font-semibold text-black/65 dark:text-white/70 uppercase mb-2">Call Stack</div>
           {current.stack.map((item) => (
-            <div key={item} className="px-2.5 py-1.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 font-mono">
+            <div key={item} className="px-2.5 py-1.5 rounded border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/10 text-black dark:text-white font-mono">
               {item}
             </div>
           ))}
         </div>
-        <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
-          <div className="font-semibold text-emerald-500 uppercase mb-2">Microtasks (VIP)</div>
+        <div className="p-3 rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-black">
+          <div className="font-semibold text-black/65 dark:text-white/70 uppercase mb-2">Microtasks (VIP)</div>
           {current.micro.length === 0 ? (
-            <span className="text-slate-400">Empty</span>
+            <span className="text-black/45 dark:text-white/45">Empty</span>
           ) : (
             current.micro.map((item) => (
-              <div key={item} className="px-2.5 py-1.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-mono">
+              <div key={item} className="px-2.5 py-1.5 rounded border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/10 text-black dark:text-white font-mono">
                 {item}
               </div>
             ))
           )}
         </div>
-        <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
-          <div className="font-semibold text-amber-500 uppercase mb-2">Macrotasks</div>
+        <div className="p-3 rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-black">
+          <div className="font-semibold text-black/65 dark:text-white/70 uppercase mb-2">Macrotasks</div>
           {current.macro.length === 0 ? (
-            <span className="text-slate-400">Empty</span>
+            <span className="text-black/45 dark:text-white/45">Empty</span>
           ) : (
             current.macro.map((item) => (
-              <div key={item} className="px-2.5 py-1.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 font-mono">
+              <div key={item} className="px-2.5 py-1.5 rounded border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/10 text-black dark:text-white font-mono">
                 {item}
               </div>
             ))
           )}
         </div>
-        <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-200">
-          <div className="font-semibold text-slate-400 uppercase mb-2">Console Output</div>
+        <div className="p-3 rounded-lg border border-black/20 dark:border-white/25 bg-black text-white">
+          <div className="font-semibold text-white/65 uppercase mb-2">Console Output</div>
           <div className="space-y-1 font-mono">
             {current.logs.map((l, i) => (
-              <div key={i} className="text-sky-400">&gt; {l}</div>
+              <div key={i} className="text-white">&gt; {l}</div>
             ))}
           </div>
         </div>
@@ -112,14 +112,14 @@ function ClosuresVisualizer() {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
       <div className="space-y-2">
-        <div className="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+        <div className="text-xs uppercase tracking-wider text-black/65 dark:text-white/70 font-semibold">
           Preserved Lexical Backpack (Heap)
         </div>
-        <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+        <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 border border-black/20 dark:border-white/25">
           <span className="font-mono text-sm">let count =</span>
-          <span className="text-2xl font-bold text-indigo-500 dark:text-sky-400 font-mono">{count}</span>
+          <span className="text-2xl font-bold text-black dark:text-white font-mono">{count}</span>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-black/65 dark:text-white/70">
           `createCounter(10)` already returned, yet `increment()` still updates `count` ({calls} calls).
         </p>
       </div>
@@ -130,7 +130,7 @@ function ClosuresVisualizer() {
             setCount((c) => c + 1);
             setCalls((n) => n + 1);
           }}
-          className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer transition-colors"
+          className="px-4 py-2 rounded-lg bg-black dark:bg-white text-white dark:text-black hover:opacity-85 text-xs font-semibold cursor-pointer transition-opacity"
         >
           Call counter.increment()
         </button>
@@ -140,7 +140,7 @@ function ClosuresVisualizer() {
             setCount(10);
             setCalls(0);
           }}
-          className="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs cursor-pointer"
+          className="px-3 py-2 rounded-lg border border-black/20 dark:border-white/25 text-black dark:text-white text-xs cursor-pointer"
         >
           Reset
         </button>
@@ -163,13 +163,13 @@ function VdomVisualizer() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          Click Prepend: React matches existing rows by <code className="text-sky-400">key</code> and inserts only 1 new DOM node.
+        <span className="text-xs text-black/65 dark:text-white/70">
+          Click Prepend: React matches existing rows by <code className="font-semibold text-black dark:text-white">key</code> and inserts only 1 new DOM node.
         </span>
         <button
           type="button"
           onClick={prependItem}
-          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black hover:opacity-85 text-xs font-medium cursor-pointer"
         >
           Prepend Item
         </button>
@@ -178,9 +178,9 @@ function VdomVisualizer() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="animate-fade-in-up px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 flex items-center gap-2"
+            className="animate-fade-in-up px-3 py-1.5 rounded-lg text-xs border border-black/20 dark:border-white/25 bg-white dark:bg-black flex items-center gap-2"
           >
-            <span className="font-mono text-indigo-500 dark:text-sky-400">key="{item.id}"</span>
+            <span className="font-mono font-semibold text-black dark:text-white">key="{item.id}"</span>
             <span>{item.text}</span>
           </div>
         ))}
@@ -195,16 +195,16 @@ function MiddlewareVisualizer() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          Toggle Authorization header to see middleware short-circuit vs <code className="text-sky-400">next()</code>:
+        <span className="text-xs text-black/65 dark:text-white/70">
+          Toggle Authorization header to see middleware short-circuit vs <code className="font-semibold text-black dark:text-white">next()</code>:
         </span>
         <button
           type="button"
           onClick={() => setHasToken((v) => !v)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors border ${
             hasToken
-              ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
-              : "bg-rose-500/15 text-rose-500 border border-rose-500/30"
+              ? "bg-black text-white dark:bg-white dark:text-black border-transparent"
+              : "bg-white text-black dark:bg-black dark:text-white border-black/25 dark:border-white/30"
           }`}
         >
           {hasToken ? "Token: Present" : "Token: Missing"}
@@ -212,24 +212,24 @@ function MiddlewareVisualizer() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium">1. Logger</span>
-        <ArrowRight className="w-4 h-4 text-slate-400" />
+        <span className="px-3 py-2 rounded-lg border border-black/15 dark:border-white/20 bg-black/5 dark:bg-white/10 font-medium">1. Logger</span>
+        <ArrowRight className="w-4 h-4 text-black/50 dark:text-white/50" />
         <span
           className={`px-3 py-2 rounded-lg font-medium border flex items-center gap-1.5 ${
             hasToken
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
-              : "bg-rose-500/10 border-rose-500/30 text-rose-500"
+              ? "bg-black/5 dark:bg-white/10 border-black/25 dark:border-white/30 text-black dark:text-white"
+              : "bg-white dark:bg-black border-black/20 dark:border-white/25 text-black/60 dark:text-white/60"
           }`}
         >
           {hasToken ? <ShieldCheck className="w-3.5 h-3.5" /> : <ShieldAlert className="w-3.5 h-3.5" />}
           2. Auth Guard {hasToken ? "(next())" : "(401 Stopped!)"}
         </span>
-        <ArrowRight className="w-4 h-4 text-slate-400" />
+        <ArrowRight className="w-4 h-4 text-black/50 dark:text-white/50" />
         <span
-          className={`px-3 py-2 rounded-lg font-medium ${
+          className={`px-3 py-2 rounded-lg font-medium border ${
             hasToken
-              ? "bg-indigo-500/15 text-indigo-500 dark:text-sky-400 border border-indigo-500/30"
-              : "bg-slate-100 dark:bg-slate-900 text-slate-400 line-through opacity-50"
+              ? "bg-black text-white dark:bg-white dark:text-black border-transparent"
+              : "bg-white dark:bg-black border-black/15 dark:border-white/20 text-black/40 dark:text-white/40 line-through opacity-50"
           }`}
         >
           3. Route Handler (200 OK)
@@ -251,11 +251,11 @@ function JwtVisualizer() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-indigo-500 dark:text-sky-400">{stages[stage]}</span>
+        <span className="text-xs font-medium text-black dark:text-white">{stages[stage]}</span>
         <button
           type="button"
           onClick={() => setStage((s) => (s + 1) % stages.length)}
-          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black hover:opacity-85 text-xs font-medium cursor-pointer"
         >
           Simulate Next Step
         </button>
@@ -266,8 +266,8 @@ function JwtVisualizer() {
             key={label}
             className={`py-2 px-2 rounded-lg border transition-all ${
               idx === stage
-                ? "bg-indigo-600 text-white border-indigo-500 font-semibold shadow-sm"
-                : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500"
+                ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-semibold"
+                : "bg-white dark:bg-black border-black/15 dark:border-white/20 text-black/60 dark:text-white/60"
             }`}
           >
             {label}
@@ -294,8 +294,8 @@ export function TopicVisualizer({ type }) {
   const { title, Comp } = entry;
 
   return (
-    <div className="rounded-2xl p-5 border border-indigo-500/30 bg-white dark:bg-[#111827] shadow-sm">
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
+    <div className="rounded-2xl p-5 border border-black/20 dark:border-white/25 bg-white dark:bg-black text-black dark:text-white">
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-3">
         <Sparkles className="w-4 h-4" />
         <span>{title}</span>
       </div>
