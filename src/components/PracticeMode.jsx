@@ -37,14 +37,14 @@ export function PracticeMode({
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 animate-fade-in-up">
+    <div className="max-w-3xl mx-auto space-y-6 animate-fade-in-up text-black dark:text-white">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-sky-300">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-black/15 dark:border-white/20 bg-black/5 dark:bg-white/10 text-black dark:text-white">
             Active Recall Flashcards
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight">Interview Practice Mode</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-black dark:text-white">Interview Practice Mode</h1>
+          <p className="text-sm text-black/70 dark:text-white/75">
             Test yourself out loud, reveal the answer, and track your confidence locally.
           </p>
         </div>
@@ -57,7 +57,7 @@ export function PracticeMode({
               setIndex(0);
               setRevealed(false);
             }}
-            className="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#151C2B] border border-slate-200 dark:border-slate-700"
+            className="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-black text-black dark:text-white border border-black/20 dark:border-white/25"
           >
             <option value="all">All Subjects</option>
             {activeSubjects.map((s) => (
@@ -74,7 +74,7 @@ export function PracticeMode({
               setIndex(0);
               setRevealed(false);
             }}
-            className="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#151C2B] border border-slate-200 dark:border-slate-700"
+            className="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-black text-black dark:text-white border border-black/20 dark:border-white/25"
           >
             <option value="all">All Difficulties</option>
             <option value="Beginner">Beginner</option>
@@ -84,7 +84,7 @@ export function PracticeMode({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between text-xs text-black/60 dark:text-white/65">
         <span>
           {filtered.length > 0 ? `Question ${index + 1} of ${filtered.length}` : "0 questions"}
         </span>
@@ -94,29 +94,29 @@ export function PracticeMode({
       </div>
 
       {!current ? (
-        <div className="p-10 text-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151C2B] text-sm text-slate-500">
+        <div className="p-10 text-center rounded-2xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-sm text-black/60 dark:text-white/60">
           No questions match the selected filters.
         </div>
       ) : (
-        <div className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151C2B] shadow-sm space-y-6">
+        <div className="p-6 sm:p-8 rounded-2xl border border-black/15 dark:border-white/20 bg-white dark:bg-black space-y-6">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold">
+            <span className="px-2.5 py-0.5 rounded-full bg-black text-white dark:bg-white dark:text-black font-semibold">
               {currentSubject?.name}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">
+            <span className="px-2.5 py-0.5 rounded-full border border-black/20 dark:border-white/25 text-black dark:text-white font-medium">
               {current.difficulty}
             </span>
-            <span className="text-slate-400">• {current.topicTitle}</span>
+            <span className="text-black/60 dark:text-white/60">• {current.topicTitle}</span>
           </div>
 
-          <h2 className="text-xl font-bold leading-snug">{current.question}</h2>
+          <h2 className="text-xl font-bold leading-snug text-black dark:text-white">{current.question}</h2>
 
           {revealed && (
-            <div className="p-4 rounded-xl bg-emerald-500/10 border-l-4 border-emerald-500 space-y-3 animate-fade-in-up">
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="p-4 rounded-xl bg-black/5 dark:bg-white/5 border-l-4 border-black dark:border-white space-y-3 animate-fade-in-up">
+              <div className="text-xs font-bold uppercase tracking-wider text-black dark:text-white">
                 Model Answer
               </div>
-              <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+              <p className="text-sm leading-relaxed text-black dark:text-white">
                 {current.answer}
               </p>
               <div className="pt-2 flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export function PracticeMode({
                     onMarkConfidence(current.key, "mastered");
                     go(1);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black hover:opacity-85 text-xs font-semibold cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Got It! (Next)
@@ -137,7 +137,7 @@ export function PracticeMode({
                     onMarkConfidence(current.key, "review");
                     go(1);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 dark:text-amber-300 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/10 text-black dark:text-white text-xs font-semibold cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Need Review (Next)
@@ -150,7 +150,7 @@ export function PracticeMode({
             <button
               type="button"
               onClick={() => go(-1)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-black/20 dark:border-white/25 bg-white dark:bg-black hover:bg-black/5 dark:hover:bg-white/10 text-black dark:text-white text-xs font-semibold cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Previous
             </button>
@@ -158,7 +158,7 @@ export function PracticeMode({
             <button
               type="button"
               onClick={() => setRevealed((r) => !r)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black hover:opacity-85 text-xs font-semibold cursor-pointer"
             >
               {revealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               {revealed ? "Hide Answer" : "Reveal Answer"}
@@ -167,7 +167,7 @@ export function PracticeMode({
             <button
               type="button"
               onClick={() => go(1)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-black/20 dark:border-white/25 bg-white dark:bg-black hover:bg-black/5 dark:hover:bg-white/10 text-black dark:text-white text-xs font-semibold cursor-pointer"
             >
               Next <ArrowRight className="w-4 h-4" />
             </button>

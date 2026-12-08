@@ -2,10 +2,14 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Bookmark,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Code2,
+  Eye,
+  EyeOff,
   Lightbulb,
   Mic,
 } from "lucide-react";
@@ -14,6 +18,95 @@ import { SUBJECTS } from "../data/curriculum";
 import { CodeBlock } from "./CodeBlock";
 import { MediaSlot } from "./MediaSlot";
 import { TopicVisualizer } from "./Visualizers";
+
+function JsTopicProse({
+  topic,
+  subject,
+  prevTopic,
+  nextTopic,
+  isCompleted,
+  isBookmarked,
+  onToggleCompleted,
+  onToggleBookmark,
+  onSelectTopic,
+}) {
+  return (
+    <article className="max-w-3xl mx-auto space-y-6 animate-fade-in-up text-black dark:text-white">
+      {/* Minimal Header Metadata & Actions */}
+      <header className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-black/15 dark:border-white/20 text-xs text-black/70 dark:text-white/75">
+        <p>
+          <span className="font-semibold text-black dark:text-white">{subject?.name}</span> ·{" "}
+          {topic.difficulty}
+        </p>
+        <p className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => onToggleBookmark(topic.id)}
+            className={`cursor-pointer font-medium transition-colors ${
+              isBookmarked ? "font-bold text-black dark:text-white underline" : "hover:text-black dark:hover:text-white"
+            }`}
+          >
+            {isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleCompleted(topic.id)}
+            className="cursor-pointer font-semibold text-black dark:text-white hover:underline"
+          >
+            {isCompleted ? "✓ Completed" : "Mark Completed"}
+          </button>
+        </p>
+      </header>
+
+      <h1 className="text-3xl font-extrabold tracking-tight text-black dark:text-white">
+        {topic.title}
+      </h1>
+
+      {/* Questions / Q&A — Plain monochrome paragraphs */}
+      <section className="space-y-5 leading-relaxed">
+        {(topic.questions || []).map((item, idx) => {
+          const num = typeof item === "object" && item.num ? item.num : idx + 1;
+          const question = typeof item === "string" ? item : item.question;
+          const answer = typeof item === "string" ? "" : item.answer;
+          return (
+            <p key={idx} className="text-[15px] text-black dark:text-white space-y-1">
+              <strong className="block text-black dark:text-white">
+                {num}. {question}
+              </strong>
+              {answer && <span className="block mt-1">{answer}</span>}
+            </p>
+          );
+        })}
+      </section>
+
+      {/* Simple Prev / Next Text Links */}
+      <nav className="pt-5 border-t border-black/15 dark:border-white/20 flex items-center justify-between gap-4 text-sm">
+        {prevTopic ? (
+          <button
+            type="button"
+            onClick={() => onSelectTopic(prevTopic.id)}
+            className="text-left text-black dark:text-white hover:underline cursor-pointer flex items-center gap-1.5"
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>{prevTopic.title}</span>
+          </button>
+        ) : (
+          <span />
+        )}
+        {nextTopic && (
+          <button
+            type="button"
+            onClick={() => onSelectTopic(nextTopic.id)}
+            className="text-right text-black dark:text-white hover:underline cursor-pointer flex items-center gap-1.5"
+          >
+            <span>{nextTopic.title}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </button>
+        )}
+      </nav>
+    </article>
+  );
+}
 
 export function TopicReader({
   topic,
@@ -25,22 +118,76 @@ export function TopicReader({
   onToggleBookmark,
   onSelectTopic,
 }) {
-  const [openQuestions, setOpenQuestions] = useState({});
+  const [activeTab, setActiveTab] = useState("all");
+  const [quizMode, setQuizMode] = useState(false);
+  const [questionOverrides, setQuestionOverrides] = useState({});
+  const [openPracticeSolutions, setOpenPracticeSolutions] = useState({});
+  const [userQueries, setUserQueries] = useState({});
   const subject = SUBJECTS.find((s) => s.id === topic.subjectId);
 
+  if (topic.questions?.length > 0) {
+    return (
+      <JsTopicProse
+        topic={topic}
+        subject={subject}
+        prevTopic={prevTopic}
+        nextTopic={nextTopic}
+        isCompleted={isCompleted}
+        isBookmarked={isBookmarked}
+        onToggleCompleted={onToggleCompleted}
+        onToggleBookmark={onToggleBookmark}
+        onSelectTopic={onSelectTopic}
+      />
+    );
+  }
+
+  const hasPractice = Boolean(topic.practiceQuestions?.length > 0);
+  const hasInterview = Boolean(topic.interviewPitch || topic.interviewQuestions?.length > 0);
+
   const toggleQ = (idx) => {
-    setOpenQuestions((prev) => ({ ...prev, [idx]: !prev[idx] }));
+    setQuestionOverrides((prev) => {
+      const current = prev[idx] ?? !quizMode;
+      return { ...prev, [idx]: !current };
+    });
   };
 
+  const toggleQuizMode = () => {
+    setQuizMode((prev) => !prev);
+    setQuestionOverrides({});
+  };
+
+  const togglePracticeSolution = (idx) => {
+    setOpenPracticeSolutions((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const showTheory = activeTab === "all" || activeTab === "theory";
+  const showPractice = hasPractice && (activeTab === "all" || activeTab === "practice");
+  const showInterview = hasInterview && (activeTab === "all" || activeTab === "interview");
+
+  const tabs = [
+    { id: "all", label: "All Sections" },
+    { id: "theory", label: "1. Theory" },
+    ...(hasPractice ? [{ id: "practice", label: "2. Practice Questions" }] : []),
+    ...(hasInterview
+      ? [{ id: "interview", label: `${hasPractice ? "3" : "2"}. Interview Preparation` }]
+      : []),
+  ];
+
   return (
-    <article key={topic.id} className="max-w-4xl mx-auto space-y-7 animate-fade-in-up">
+    <article key={topic.id} className="max-w-4xl mx-auto space-y-7 animate-fade-in-up text-black dark:text-white">
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span className="font-semibold text-indigo-600 dark:text-sky-400">{subject?.name}</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/15 dark:border-white/20">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-black/65 dark:text-white/70">
+          <span className="font-semibold text-black dark:text-white">{subject?.name}</span>
+          {topic.module && (
+            <>
+              <span>/</span>
+              <span className="font-medium text-black dark:text-white">{topic.module}</span>
+            </>
+          )}
           <span>/</span>
-          <span className="text-slate-900 dark:text-slate-200 font-medium">{topic.title}</span>
-          <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+          <span className="text-black dark:text-white font-medium">{topic.title}</span>
+          <span className="px-2 py-0.5 rounded-full bg-white dark:bg-black border border-black/20 dark:border-white/25 font-medium text-black dark:text-white">
             {topic.difficulty}
           </span>
           <span className="inline-flex items-center gap-1">
@@ -54,8 +201,8 @@ export function TopicReader({
             onClick={() => onToggleBookmark(topic.id)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
               isBookmarked
-                ? "bg-amber-500/15 border-amber-500/35 text-amber-500"
-                : "bg-white dark:bg-[#151C2B] border-slate-200 dark:border-slate-700 hover:border-slate-400"
+                ? "bg-black text-white dark:bg-white dark:text-black border-transparent"
+                : "bg-white dark:bg-black text-black dark:text-white border-black/20 dark:border-white/25 hover:border-black dark:hover:border-white"
             }`}
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -67,8 +214,8 @@ export function TopicReader({
             onClick={() => onToggleCompleted(topic.id)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
               isCompleted
-                ? "bg-emerald-500/15 border-emerald-500/35 text-emerald-500"
-                : "bg-indigo-600 hover:bg-indigo-500 border-transparent text-white"
+                ? "bg-white dark:bg-black text-black dark:text-white border-black dark:border-white"
+                : "bg-black dark:bg-white text-white dark:text-black border-transparent hover:opacity-85"
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -79,131 +226,199 @@ export function TopicReader({
 
       {/* Title & Core Definition */}
       <header className="space-y-3">
-        <h1 className="text-3xl font-extrabold tracking-tight">{topic.title}</h1>
-        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        <h1 className="text-3xl font-extrabold tracking-tight text-black dark:text-white">{topic.title}</h1>
+        <p className="text-base text-black/85 dark:text-white leading-relaxed">
           {topic.definition}
         </p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          <strong className="text-slate-700 dark:text-slate-200">Why it matters:</strong>{" "}
+        <p className="text-sm text-black/70 dark:text-white/75">
+          <strong className="text-black dark:text-white">Why it matters:</strong>{" "}
           {topic.whyItMatters}
         </p>
       </header>
 
-      {/* Memory Hook: Simple Analogy */}
-      <section className="rounded-2xl p-5 border border-amber-500/30 bg-amber-500/10">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">
-          <Lightbulb className="w-4 h-4" />
-          <span>Simple Analogy (Remember Forever)</span>
-        </div>
-        <p className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
-          {topic.simpleAnalogy}
-        </p>
-      </section>
+      {/* Section Tabs (1. Theory, 2. Practice Questions if present, 3. Interview Preparation) */}
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+                isActive
+                  ? "bg-black dark:bg-white text-white dark:text-black border-transparent"
+                  : "bg-white dark:bg-black text-black dark:text-white border-black/20 dark:border-white/25 hover:border-black dark:hover:border-white"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
 
-      {/* Spoken 30-Second Interview Pitch */}
-      <section className="rounded-2xl p-5 border border-sky-500/30 bg-sky-500/10">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">
-          <Mic className="w-4 h-4" />
-          <span>How to Explain This in an Interview (30-Second Pitch)</span>
-        </div>
-        <p className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed italic">
-          "{topic.interviewPitch}"
-        </p>
-      </section>
-
-      {/* Interactive Visualizer (when available) */}
-      {topic.visualizer && <TopicVisualizer type={topic.visualizer} />}
-
-      {/* Lazy-loaded Images / Videos (when present) */}
-      <MediaSlot media={topic.media} />
-
-      {/* Visual Step-by-Step Flow */}
-      {topic.flowSteps?.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold">How It Works (Step-by-Step Flow)</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {topic.flowSteps.map((step, i) => (
-              <div
-                key={i}
-                className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151C2B] text-xs sm:text-sm font-medium flex items-start gap-2.5"
-              >
-                <span className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 grid place-items-center text-[11px] font-bold shrink-0">
-                  {i + 1}
-                </span>
-                <span>{step}</span>
-              </div>
-            ))}
+      {/* 1. THEORY */}
+      {showTheory && (
+        <div className="space-y-6">
+          <div className="flex items-center gap-2 border-b border-black/15 dark:border-white/20 pb-2">
+            <BookOpen className="w-5 h-5 text-black dark:text-white" />
+            <h2 className="text-xl font-bold tracking-tight text-black dark:text-white">1. Theory</h2>
           </div>
-        </section>
-      )}
 
-      {/* Practical Code Example + Walkthrough */}
-      {topic.codeExample && (
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold">Practical Code Example</h2>
-          <CodeBlock
-            title={topic.codeExample.title}
-            language={topic.codeExample.language}
-            code={topic.codeExample.code}
-          />
-          {topic.codeWalkthrough?.length > 0 && (
-            <ul className="space-y-1.5 pl-4 list-disc text-sm text-slate-600 dark:text-slate-300">
-              {topic.codeWalkthrough.map((point, idx) => (
-                <li key={idx}>{point}</li>
-              ))}
-            </ul>
+          {/* Memory Hook: Simple Analogy */}
+          {topic.simpleAnalogy && (
+            <section className="rounded-2xl p-5 border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-1.5">
+                <Lightbulb className="w-4 h-4" />
+                <span>Simple Analogy (Remember Forever)</span>
+              </div>
+              <p className="text-sm sm:text-base text-black dark:text-white leading-relaxed">
+                {topic.simpleAnalogy}
+              </p>
+            </section>
           )}
-        </section>
+
+          {/* Interactive Visualizer (when available) */}
+          {topic.visualizer && <TopicVisualizer type={topic.visualizer} />}
+
+          {/* Lazy-loaded Images / Videos (when present) */}
+          <MediaSlot media={topic.media} />
+
+          {/* Visual Step-by-Step Flow */}
+          {topic.flowSteps?.length > 0 && (
+            <section className="space-y-3">
+              <h3 className="text-lg font-bold text-black dark:text-white">How It Works (Step-by-Step Flow)</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {topic.flowSteps.map((step, i) => (
+                  <div
+                    key={i}
+                    className="p-3.5 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black dark:text-white text-xs sm:text-sm font-medium flex items-start gap-2.5"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black grid place-items-center text-[11px] font-bold shrink-0">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Practical Code Example + Walkthrough */}
+          {topic.codeExample && (
+            <section className="space-y-3">
+              <h3 className="text-lg font-bold text-black dark:text-white">
+                {topic.subjectId === "sql" ? "Practical with Commands" : "Practical Code Example"}
+              </h3>
+              <CodeBlock
+                title={topic.codeExample.title}
+                language={topic.codeExample.language}
+                code={topic.codeExample.code}
+              />
+              {topic.expectedOutput && (
+                <CodeBlock
+                  title="Expected Output"
+                  language="text"
+                  code={topic.expectedOutput}
+                />
+              )}
+              {topic.codeWalkthrough?.length > 0 && (
+                <ul className="space-y-1.5 pl-4 list-disc text-sm text-black/80 dark:text-white">
+                  {topic.codeWalkthrough.map((point, idx) => (
+                    <li key={idx}>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {topic.practicalUseCases?.length > 0 && (
+                <div className="rounded-xl p-4 border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/5 space-y-1.5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-black dark:text-white">
+                    Practical Use Cases
+                  </div>
+                  <ul className="space-y-1 pl-4 list-disc text-sm text-black/80 dark:text-white">
+                    {topic.practicalUseCases.map((uc, idx) => (
+                      <li key={idx}>{uc}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Common Mistakes */}
+          {topic.commonMistakes?.length > 0 && (
+            <section className="rounded-2xl p-5 border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/5 space-y-2.5">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4" />
+                Common Mistakes to Avoid
+              </h3>
+              <ul className="space-y-1.5 pl-4 list-disc text-sm text-black/80 dark:text-white">
+                {topic.commonMistakes.map((m, idx) => (
+                  <li key={idx}>{m}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       )}
 
-      {/* Common Mistakes */}
-      {topic.commonMistakes?.length > 0 && (
-        <section className="rounded-2xl p-5 border border-rose-500/25 bg-rose-500/5 space-y-2.5">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-rose-500 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4" />
-            Common Mistakes to Avoid
-          </h2>
-          <ul className="space-y-1.5 pl-4 list-disc text-sm text-slate-700 dark:text-slate-300">
-            {topic.commonMistakes.map((m, idx) => (
-              <li key={idx}>{m}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Interactive Interview Questions Accordion */}
-      {topic.interviewQuestions?.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold">Interview Questions (Click to Reveal)</h2>
-          <div className="space-y-2.5">
-            {topic.interviewQuestions.map((iq, idx) => {
-              const isOpen = Boolean(openQuestions[idx]);
+      {/* 2. PRACTICE QUESTIONS (Shown only if present for the topic) */}
+      {showPractice && (
+        <section className="space-y-4">
+          <div className="flex items-center gap-2 border-b border-black/15 dark:border-white/20 pb-2">
+            <Code2 className="w-5 h-5 text-black dark:text-white" />
+            <h2 className="text-xl font-bold tracking-tight text-black dark:text-white">
+              {topic.subjectId === "sql"
+                ? "2. Practice Questions (Write Your Query & Check)"
+                : "2. Practice Questions (Write Code & Check)"}
+            </h2>
+          </div>
+          <div className="space-y-3">
+            {topic.practiceQuestions.map((pq, idx) => {
+              const isSolutionOpen = Boolean(openPracticeSolutions[idx]);
+              const queryKey = `${topic.id}::${idx}`;
               return (
                 <div
                   key={idx}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151C2B] overflow-hidden"
+                  className="rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black p-4 space-y-3"
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleQ(idx)}
-                    className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
-                        {iq.difficulty}
-                      </span>
-                      <span className="font-medium text-sm">{iq.question}</span>
-                    </div>
-                    <ChevronDown
-                      className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-black/20 dark:border-white/25 text-black dark:text-white">
+                      {pq.difficulty}
+                    </span>
+                    <span className="font-medium text-sm text-black dark:text-white">{pq.question}</span>
+                  </div>
+                  <textarea
+                    value={userQueries[queryKey] || ""}
+                    onChange={(e) =>
+                      setUserQueries((prev) => ({ ...prev, [queryKey]: e.target.value }))
+                    }
+                    rows={3}
+                    placeholder={
+                      topic.subjectId === "sql"
+                        ? "Write your PostgreSQL query here..."
+                        : `Write your ${topic.codeExample?.language || "code"} solution here...`
+                    }
+                    className="w-full rounded-lg border border-black/20 dark:border-white/25 bg-white dark:bg-black px-3 py-2 text-xs font-mono text-black dark:text-white outline-none focus:border-black dark:focus:border-white"
+                  />
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => togglePracticeSolution(idx)}
+                      className="text-xs font-semibold text-black dark:text-white underline cursor-pointer"
+                    >
+                      {isSolutionOpen ? "Hide Reference Solution" : "Show Reference Solution"}
+                    </button>
+                  </div>
+                  {isSolutionOpen && (
+                    <CodeBlock
+                      title={
+                        topic.subjectId === "sql"
+                          ? "Reference PostgreSQL Solution"
+                          : "Reference Solution"
+                      }
+                      language={topic.codeExample?.language || "javascript"}
+                      code={pq.solution}
                     />
-                  </button>
-                  {isOpen && (
-                    <div className="px-4 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 animate-fade-in-up">
-                      {iq.answer}
-                    </div>
                   )}
                 </div>
               );
@@ -212,15 +427,103 @@ export function TopicReader({
         </section>
       )}
 
+      {/* 3. INTERVIEW PREPARATION (Pitch + Q&A with answers visible by default) */}
+      {showInterview && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 dark:border-white/20 pb-2">
+            <div className="flex items-center gap-2">
+              <Mic className="w-5 h-5 text-black dark:text-white" />
+              <h2 className="text-xl font-bold tracking-tight text-black dark:text-white">
+                {hasPractice ? "3. Interview Preparation" : "2. Interview Preparation"}
+              </h2>
+            </div>
+            {topic.interviewQuestions?.length > 0 && (
+              <button
+                type="button"
+                onClick={toggleQuizMode}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border border-black/20 dark:border-white/25 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white cursor-pointer transition-colors"
+              >
+                {quizMode ? (
+                  <>
+                    <Eye className="w-3.5 h-3.5" /> Show All Answers
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5" /> Hide Answers (Quiz Mode)
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
+          {topic.interviewPitch && (
+            <div className="rounded-2xl p-5 border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-1.5">
+                <Mic className="w-4 h-4" />
+                <span>How to Explain This in an Interview (30-Second Pitch)</span>
+              </div>
+              <p className="text-sm sm:text-base text-black dark:text-white leading-relaxed italic">
+                "{topic.interviewPitch}"
+              </p>
+            </div>
+          )}
+
+          {topic.interviewQuestions?.length > 0 && (
+            <div className="space-y-2.5">
+              {topic.interviewQuestions.map((iq, idx) => {
+                const isOpen = questionOverrides[idx] ?? !quizMode;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleQ(idx)}
+                      className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black text-white dark:bg-white dark:text-black">
+                          {iq.difficulty}
+                        </span>
+                        {iq.category && (
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-black/20 dark:border-white/25 text-black dark:text-white">
+                            {iq.category}
+                          </span>
+                        )}
+                        <span className="font-medium text-sm text-black dark:text-white">{iq.question}</span>
+                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-black/60 dark:text-white/60 shrink-0 transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 pb-4 pt-2.5 text-sm text-black/85 dark:text-white border-t border-black/10 dark:border-white/15 animate-fade-in-up">
+                        <span className="font-semibold text-black dark:text-white mr-1.5">
+                          Answer:
+                        </span>
+                        {iq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Prev / Next Topic Pagination */}
-      <nav className="pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <nav className="pt-6 border-t border-black/15 dark:border-white/20 grid grid-cols-1 sm:grid-cols-2 gap-3">
         {prevTopic ? (
           <button
             type="button"
             onClick={() => onSelectTopic(prevTopic.id)}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151C2B] hover:border-indigo-500/60 text-left cursor-pointer transition-colors"
+            className="p-4 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white text-left cursor-pointer transition-colors"
           >
-            <div className="text-xs text-slate-400 flex items-center gap-1">
+            <div className="text-xs text-black/60 dark:text-white/60 flex items-center gap-1">
               <ArrowLeft className="w-3.5 h-3.5" /> Previous
             </div>
             <div className="font-semibold text-sm mt-1">{prevTopic.title}</div>
@@ -233,9 +536,9 @@ export function TopicReader({
           <button
             type="button"
             onClick={() => onSelectTopic(nextTopic.id)}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151C2B] hover:border-indigo-500/60 text-right cursor-pointer transition-colors"
+            className="p-4 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white text-right cursor-pointer transition-colors"
           >
-            <div className="text-xs text-slate-400 flex items-center justify-end gap-1">
+            <div className="text-xs text-black/60 dark:text-white/60 flex items-center justify-end gap-1">
               Next <ArrowRight className="w-3.5 h-3.5" />
             </div>
             <div className="font-semibold text-sm mt-1">{nextTopic.title}</div>

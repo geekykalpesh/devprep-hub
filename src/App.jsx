@@ -86,6 +86,7 @@ export default function App() {
 
           {view === "reader" && activeTopic && (
             <TopicReader
+              key={activeTopic.id}
               topic={activeTopic}
               prevTopic={prevTopic}
               nextTopic={nextTopic}

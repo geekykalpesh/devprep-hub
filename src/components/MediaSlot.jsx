@@ -18,7 +18,7 @@ export function MediaSlot({ media }) {
           return (
             <figure
               key={idx}
-              className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+              className="rounded-xl overflow-hidden border border-black/15 dark:border-white/20 bg-white dark:bg-black"
             >
               <img
                 src={item.src}
@@ -28,7 +28,7 @@ export function MediaSlot({ media }) {
                 className="w-full h-auto object-cover"
               />
               {item.caption && (
-                <figcaption className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">
+                <figcaption className="px-4 py-2 text-xs text-black/65 dark:text-white/70">
                   {item.caption}
                 </figcaption>
               )}
@@ -41,7 +41,7 @@ export function MediaSlot({ media }) {
           return (
             <div
               key={idx}
-              className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 aspect-video relative"
+              className="rounded-xl overflow-hidden border border-black/15 dark:border-white/20 bg-black aspect-video relative"
             >
               {isLoaded ? (
                 <iframe
@@ -63,7 +63,7 @@ export function MediaSlot({ media }) {
                     loading="lazy"
                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
                   />
-                  <span className="absolute flex items-center gap-2 px-4 py-2.5 rounded-full bg-indigo-600 text-white font-medium text-sm shadow-lg group-hover:scale-105 transition-transform">
+                  <span className="absolute flex items-center gap-2 px-4 py-2.5 rounded-full bg-black text-white border border-white/30 font-medium text-sm shadow-lg group-hover:scale-105 transition-transform">
                     <Play className="w-4 h-4 fill-current" />
                     {item.title || "Play Video"}
                   </span>

@@ -20,10 +20,15 @@ export function SearchModal({ onClose, topics, onSelectTopic }) {
         return (
           t.title.toLowerCase().includes(q) ||
           subName.toLowerCase().includes(q) ||
-          t.simpleAnalogy.toLowerCase().includes(q) ||
-          t.interviewPitch.toLowerCase().includes(q) ||
-          t.tags.some((tag) => tag.toLowerCase().includes(q)) ||
-          t.interviewQuestions.some((iq) => iq.question.toLowerCase().includes(q))
+          (t.simpleAnalogy || "").toLowerCase().includes(q) ||
+          (t.interviewPitch || "").toLowerCase().includes(q) ||
+          (t.tags || []).some((tag) => tag.toLowerCase().includes(q)) ||
+          (t.questions || []).some((qn) =>
+            (typeof qn === "string" ? qn : `${qn.question} ${qn.answer || ""}`)
+              .toLowerCase()
+              .includes(q)
+          ) ||
+          (t.interviewQuestions || []).some((iq) => iq.question.toLowerCase().includes(q))
         );
       })
       .slice(0, 16);
@@ -48,11 +53,11 @@ export function SearchModal({ onClose, topics, onSelectTopic }) {
   return (
     <div
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-start justify-center pt-[10vh] px-4"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-start justify-center pt-[10vh] px-4"
     >
-      <div className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111827] shadow-2xl overflow-hidden animate-fade-in-up">
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
-          <Search className="w-5 h-5 text-slate-400" />
+      <div className="w-full max-w-2xl rounded-2xl border border-black/20 dark:border-white/25 bg-white dark:bg-black text-black dark:text-white shadow-2xl overflow-hidden animate-fade-in-up">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-black/15 dark:border-white/20">
+          <Search className="w-5 h-5 text-black/60 dark:text-white/70" />
           <input
             ref={inputRef}
             value={query}
@@ -62,16 +67,16 @@ export function SearchModal({ onClose, topics, onSelectTopic }) {
             }}
             onKeyDown={handleKeyDown}
             placeholder="Search topics, analogies, 30s pitches, interview questions..."
-            className="flex-1 bg-transparent outline-none text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
+            className="flex-1 bg-transparent outline-none text-sm text-black dark:text-white placeholder:text-black/50 dark:placeholder:text-white/50"
           />
-          <kbd className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+          <kbd className="text-[11px] px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white border border-black/15 dark:border-white/20">
             ESC
           </kbd>
         </div>
 
         <div className="max-h-[55vh] overflow-y-auto p-2 space-y-1">
           {results.length === 0 ? (
-            <div className="py-10 text-center text-sm text-slate-500">
+            <div className="py-10 text-center text-sm text-black/60 dark:text-white/60">
               No matching topics found for "{query}".
             </div>
           ) : (
@@ -88,24 +93,29 @@ export function SearchModal({ onClose, topics, onSelectTopic }) {
                   }}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                     isSelected
-                      ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"
-                      : "hover:bg-slate-100 dark:hover:bg-slate-800/70"
+                      ? "bg-black text-white dark:bg-white dark:text-black"
+                      : "hover:bg-black/5 dark:hover:bg-white/10 text-black dark:text-white"
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="font-semibold text-sm flex items-center gap-2">
                       <span>{topic.title}</span>
                       {topic.visualizer && (
-                        <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-500">
+                        <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border border-current opacity-80">
                           <Sparkles className="w-2.5 h-2.5" /> Interactive
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                      {subject?.name} • {topic.simpleAnalogy}
+                    <div className="text-xs opacity-70 truncate mt-0.5">
+                      {subject?.name} •{" "}
+                      {topic.simpleAnalogy ||
+                        (typeof topic.questions?.[0] === "string"
+                          ? topic.questions[0]
+                          : topic.questions?.[0]?.question) ||
+                        ""}
                     </div>
                   </div>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full border border-current opacity-75 shrink-0">
                     {topic.difficulty}
                   </span>
                 </button>
@@ -114,7 +124,7 @@ export function SearchModal({ onClose, topics, onSelectTopic }) {
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-4 py-2.5 bg-white dark:bg-black border-t border-black/15 dark:border-white/20 flex items-center justify-between text-xs text-black/60 dark:text-white/60">
           <span>↑↓ Navigate • Enter to open</span>
           <span>{topics.length} interactive topics</span>
         </div>
