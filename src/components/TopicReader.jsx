@@ -13,7 +13,7 @@ import {
   Lightbulb,
   Mic,
 } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { SUBJECTS } from "../data/curriculum";
 import { CodeBlock } from "./CodeBlock";
 import { MediaSlot } from "./MediaSlot";
@@ -62,19 +62,64 @@ function JsTopicProse({
         {topic.title}
       </h1>
 
-      {/* Questions / Q&A — Plain monochrome paragraphs */}
+      {/* Questions / Q&A — Plain monochrome paragraphs with optional table and code example */}
       <section className="space-y-5 leading-relaxed">
         {(topic.questions || []).map((item, idx) => {
           const num = typeof item === "object" && item.num ? item.num : idx + 1;
           const question = typeof item === "string" ? item : item.question;
           const answer = typeof item === "string" ? "" : item.answer;
+          const table = typeof item === "string" ? null : item.table;
+          const code = typeof item === "string" ? "" : item.code;
           return (
-            <p key={idx} className="text-[15px] text-black dark:text-white space-y-1">
-              <strong className="block text-black dark:text-white">
-                {num}. {question}
-              </strong>
-              {answer && <span className="block mt-1">{answer}</span>}
-            </p>
+            <Fragment key={idx}>
+              <p className="text-[15px] text-black dark:text-white space-y-1">
+                <strong className="block text-black dark:text-white">
+                  {num}. {question}
+                </strong>
+                {answer && <span className="block mt-1">{answer}</span>}
+              </p>
+              {table && (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm border-collapse border border-black/20 dark:border-white/25">
+                    <thead>
+                      <tr className="bg-black/5 dark:bg-white/10">
+                        {table.headers.map((header) => (
+                          <th
+                            key={header}
+                            className="px-3.5 py-2 font-semibold text-black dark:text-white border-b border-black/20 dark:border-white/25"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {table.rows.map((row, rowIdx) => (
+                        <tr key={rowIdx} className="border-t border-black/15 dark:border-white/20">
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={cellIdx}
+                              className={`px-3.5 py-2 text-black dark:text-white ${
+                                cellIdx === 0 ? "font-semibold" : ""
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {code && (
+                <CodeBlock
+                  title="Example"
+                  language={topic.subjectId === "react" ? "jsx" : "javascript"}
+                  code={code}
+                />
+              )}
+            </Fragment>
           );
         })}
       </section>

@@ -11,42 +11,100 @@ export const jsPart2LoopsArraysObjectsStrings = [
       q(
         57,
         "What are loops in JavaScript?",
-        "Loops repeatedly execute a block of code as long as a specified condition holds or across items in a collection. Common loops in JavaScript include for, while, do...while, for...of, and for...in."
+        "Loops let you run the same block of code repeatedly instead of copy-pasting lines—either a set number of times, over every item in a list, or until a condition becomes false.",
+        `for (let i = 1; i <= 3; i++) {
+  console.log("Step", i);
+}`
       ),
       q(
         58,
         "What is the difference between for, while, and do-while loops?",
-        "A for loop bundles initialization, condition, and increment cleanly for counted iterations. A while loop checks its condition before every pass for unknown iteration counts, whereas a do...while loop checks its condition at the end so the body always runs at least once."
+        "Use `for` when you know how many times to repeat. Use `while` when you repeat until a condition changes (and might run 0 times). Use `do...while` when the code MUST run at least once before checking the condition.",
+        `// while: checks condition first (runs 0 times here)
+let a = 5;
+while (a < 5) { console.log(a); a++; }
+
+// do...while: runs body once, then checks condition
+let b = 5;
+do {
+  console.log("Ran once:", b);
+  b++;
+} while (b < 5);`,
+        {
+          headers: ["Loop", "Condition Checked", "Runs Minimum", "Best Used When"],
+          rows: [
+            ["for", "Before each pass", "0 times", "Counted iterations (0..n)"],
+            ["while", "Before each pass", "0 times", "Unknown steps until condition flips"],
+            ["do...while", "After each pass", "1 time", "Must execute at least once (e.g. menu prompt)"],
+          ],
+        }
       ),
       q(
         59,
         "What is the difference between break and continue?",
-        "break immediately exits the innermost loop (or switch) completely. continue skips only the rest of the current iteration and jumps straight to the next loop pass."
+        "`break` stops and exits the loop completely right away. `continue` only skips the rest of the current round and immediately jumps to the next iteration.",
+        `for (let i = 1; i <= 5; i++) {
+  if (i === 2) continue; // skip 2
+  if (i === 4) break;    // stop loop at 4
+  console.log(i);        // prints: 1, 3
+}`
       ),
       q(
         60,
         "What is the difference between for...in and for...of?",
-        "for...in iterates over an object's enumerable string property keys (including inherited prototype keys unless filtered). for...of iterates directly over the values of any iterable such as Arrays, Strings, Maps, Sets, and NodeLists."
+        "Easy way to remember: `for...in` loops over KEYS (best for plain objects), while `for...of` loops directly over VALUES (best for arrays, strings, Sets, and Maps).",
+        `const arr = ["A", "B"];
+for (const idx in arr)  console.log("Key:", idx);   // "0", "1"
+for (const val of arr)  console.log("Value:", val); // "A", "B"`,
+        {
+          headers: ["Feature", "for...in", "for...of"],
+          rows: [
+            ["Iterates Over", "Enumerable property keys", "Values of iterables"],
+            ["Best For", "Plain objects ({ a: 1, b: 2 })", "Arrays, Strings, Map, Set, NodeList"],
+            ["Includes Prototype Keys?", "Yes (filter with Object.hasOwn)", "No"],
+          ],
+        }
       ),
       q(
         61,
         "What is a nested loop?",
-        "A nested loop is a loop placed inside the body of another loop, so the inner loop finishes all its passes for every single step of the outer loop. It is commonly used for 2D grids or pairing items, usually having O(n * m) or O(n^2) time complexity."
+        "A nested loop is simply one loop placed inside another loop. For every single step of the outer loop, the inner loop runs all the way through—handy for grids, tables, or comparing pairs.",
+        `for (let row = 1; row <= 2; row++) {
+  for (let col = 1; col <= 2; col++) {
+    console.log(row, col); // (1,1), (1,2), (2,1), (2,2)
+  }
+}`
       ),
       q(
         62,
         "What is an infinite loop?",
-        "An infinite loop occurs when a loop's stopping condition never becomes false (for example, `while (true)` without a break, or forgetting to increment a counter). In browsers or single-threaded Node, it permanently freezes the event loop and UI."
+        "An infinite loop happens when the exit condition never becomes false—like forgetting `i++` or writing `while (true)` with no `break`. Because JavaScript is single-threaded, an infinite loop completely freezes the browser tab.",
+        `// Example with safe exit so it does NOT hang:
+let tries = 0;
+while (true) {
+  tries++;
+  if (tries === 3) break; // Always ensure an exit!
+}`
       ),
       q(
         63,
         "What is the difference between forEach() and for...of?",
-        "for...of supports break, continue, early return from the enclosing function, and sequential await inside async functions. Array.prototype.forEach() invokes a callback per element, ignores break/continue, and does not await async callbacks."
+        "`for...of` lets you `break` early, `continue`, or `await` promises cleanly one by one. `forEach()` cannot stop early with `break`, ignores `return`, and fires `async` callbacks without awaiting them.",
+        `const nums = [10, 20, 30];
+for (const n of nums) {
+  if (n === 20) break; // Stops immediately at 20
+  console.log(n);      // prints only 10
+}`
       ),
       q(
         64,
         "When should you use for...in and for...of?",
-        "Use for...of for arrays, strings, Maps, Sets, and general iterables, especially when you need break or async/await. Use for...in (with Object.hasOwn) or `for (const [k, v] of Object.entries(obj))` when inspecting plain object keys."
+        "Use `for...of` by default for arrays, strings, Maps, Sets, and whenever you need `break` or `await`. Use `for...in` (checking `Object.hasOwn`) or `for (const [k, v] of Object.entries(obj))` when looping over an object's keys.",
+        `const user = { name: "Asha", role: "Dev" };
+for (const key in user) {
+  if (Object.hasOwn(user, key)) console.log(key, user[key]);
+}
+for (const item of ["JS", "React"]) console.log(item);`
       ),
     ]
   ),
@@ -61,102 +119,212 @@ export const jsPart2LoopsArraysObjectsStrings = [
       q(
         65,
         "What is a function in JavaScript?",
-        "A function is a reusable block of code designed to perform a specific task, accept inputs (parameters), and optionally return a value. In JavaScript, functions are first-class objects that can be stored in variables, passed as arguments, and returned from other functions."
+        "A function is a reusable block of code that takes inputs (parameters), runs a task, and optionally sends back a result (`return`). Instead of repeating code in five places, you write one function and call it whenever needed.",
+        `function add(a, b) {
+  return a + b;
+}
+console.log(add(2, 3)); // 5`
       ),
       q(
         66,
         "What are the different types of functions?",
-        "Main function forms in JavaScript include Function Declarations, Function Expressions, Anonymous Functions, Arrow Functions, IIFEs, Callback Functions, Higher-Order Functions, Recursive Functions, Constructor Functions, Async Functions, and Generator Functions."
+        "The main kinds you use and talk about in interviews are Function Declarations (`function hi(){}`), Function Expressions (`const hi = function(){}`), Arrow Functions (`() => {}`), Anonymous Functions, IIFEs, Callbacks, Higher-Order Functions, Recursive Functions, Generator Functions (`function*`), and Async Functions (`async`)."
       ),
       q(
         67,
         "What is a function declaration?",
-        "A function declaration defines a named function using the `function name(params) { ... }` statement syntax at top level or inside a block. Function declarations are fully hoisted, allowing them to be called before their definition line."
+        "A function declaration is the classic `function name() { ... }` statement. Its main perk is full hoisting—you can call it higher up in the file even before its definition line.",
+        `console.log(square(4)); // 16 (works before declaration!)
+
+function square(n) {
+  return n * n;
+}`
       ),
       q(
         68,
         "What is a function expression?",
-        "A function expression creates a function as part of an expression, usually assigned to a variable (`const add = function(a, b) { return a + b; };`). Unlike declarations, it is not hoisted with its implementation and cannot be called before assignment."
+        "A function expression creates a function and stores it inside a variable (`const add = function(a, b) { ... }`). Unlike a declaration, it stays uncallable until JavaScript reaches that assignment line.",
+        `// add(2, 3); // ReferenceError if called here!
+const add = function (a, b) {
+  return a + b;
+};
+console.log(add(2, 3)); // 5`
       ),
       q(
         69,
         "What is the difference between function declaration and function expression?",
-        "Function declarations are hoisted with their body so you can invoke them earlier in the file and must have a name. Function expressions are created when execution reaches their assignment line, follow variable TDZ/hoisting rules, and can be anonymous or passed inline."
+        "The key difference in interviews is **hoisting**: Function Declarations are hoisted completely so you can call them before their line in code, whereas Function Expressions are created only when execution reaches their assignment and cannot be called earlier.",
+        `sayHi(); // Works (hoisted)
+function sayHi() { console.log("Hi"); }
+
+// sayBye(); // ReferenceError (TDZ)
+const sayBye = function () { console.log("Bye"); };`,
+        {
+          headers: ["Feature", "Function Declaration", "Function Expression"],
+          rows: [
+            ["Syntax", "function greet() {}", "const greet = function() {}"],
+            ["Hoisted?", "Yes (callable before definition)", "No (follows var/let/const rules)"],
+            ["Can be Anonymous?", "No (must have a name)", "Yes (or named)"],
+          ],
+        }
       ),
       q(
         70,
         "What is an anonymous function?",
-        "An anonymous function is a function without an identifier name, commonly written as a callback (`arr.map(function (x) { return x * 2; })`) or arrow function. Naming callbacks when practical helps stack traces show clearer debugging names."
+        "An anonymous function is simply a function without a name, mostly passed inline as a callback—for example inside `setTimeout` or `.map()`.",
+        `setTimeout(function () {
+  console.log("Ran from anonymous function");
+}, 100);`
       ),
       q(
         71,
         "What is an arrow function?",
-        "An arrow function (`(a, b) => a + b`) is concise ES6 syntax with implicit return for single expressions. It does not create its own this, arguments, or prototype, instead inheriting this lexically from its surrounding scope."
+        "An arrow function (`(a, b) => a + b`) is shorter ES6 function syntax with an automatic `return` for single expressions. Even more importantly, it does not make its own `this`—it borrows `this` from the code around it.",
+        `const double = (n) => n * 2;
+console.log(double(6)); // 12`
       ),
       q(
         72,
         "What is the difference between arrow functions and regular functions?",
-        "Regular functions bind this dynamically at call time, provide an arguments object, and can be called with new as constructors. Arrow functions capture this lexically from the enclosing scope, lack arguments and prototype, and throw a TypeError if called with new."
+        "Explain three simple differences: (1) Regular functions get their own `this` based on who calls them, while arrow functions inherit `this` from the outer scope; (2) Arrow functions have no `arguments` object (use `...args` instead); (3) Arrow functions cannot be called with `new`.",
+        `const team = {
+  name: "Frontend",
+  show() {
+    setTimeout(() => console.log(this.name), 0); // "Frontend" (inherits 'this')
+  },
+};
+team.show();`,
+        {
+          headers: ["Feature", "Regular Function", "Arrow Function"],
+          rows: [
+            ["this Binding", "Dynamic (depends on how it's called)", "Lexical (inherits outer this)"],
+            ["arguments Object", "Yes", "No (use rest ...args)"],
+            ["Use with new?", "Yes (constructor)", "No (throws TypeError)"],
+            ["Implicit Return", "No (needs 'return')", "Yes for single expression"],
+          ],
+        }
       ),
       q(
         73,
         "What is an immediately invoked function expression (IIFE)?",
-        "An IIFE (`(() => { ... })()`) is a function executed immediately at definition time. Before ES6 let/const blocks and modules existed, developers used IIFEs to create private scope and avoid polluting the global object."
+        "An IIFE is a function that runs immediately the moment it is defined: `(function(){ ... })()`. Developers used it heavily before `let`/`const` and ES Modules to keep temporary variables private out of global scope.",
+        `(function () {
+  const secret = "hidden";
+  console.log("IIFE ran with:", secret);
+})();`
       ),
       q(
         74,
         "What are default parameters?",
-        "Default parameters (`function greet(name = 'Guest')`) assign fallback values when an argument is omitted or explicitly passed as undefined. Passing null, 0, or false keeps that passed value instead of triggering the default."
+        "Default parameters let you set a fallback value right in the function heading (`name = 'Guest'`) when the caller skips an argument or passes `undefined`. Note that passing `null` or `0` keeps that value instead of using the default.",
+        `function greet(name = "Guest") {
+  return "Hello, " + name;
+}
+console.log(greet());          // "Hello, Guest"
+console.log(greet(undefined)); // "Hello, Guest"
+console.log(greet(null));      // "Hello, null"`
       ),
       q(
         75,
         "What is recursion?",
-        "Recursion is a technique where a function calls itself on a smaller subproblem until it hits a base case that stops the calls. Without a reachable base case, recursion exhausts the call stack and throws a RangeError."
+        "Recursion is when a function solves a problem by calling itself with a smaller input until it hits a stopping condition called the **base case**. Without a base case, it loops until the call stack overflows.",
+        `function countdown(n) {
+  if (n <= 0) return; // Base case stops recursion
+  console.log(n);
+  countdown(n - 1);
+}
+countdown(3); // 3, 2, 1`
       ),
       q(
         76,
         "What is function currying?",
-        "Currying transforms a function taking multiple arguments (`fn(a, b, c)`) into a chain of single-argument functions (`fn(a)(b)(c)`). It relies on closures so later calls retain access to earlier arguments, aiding specialization and composition."
+        "Currying splits a multi-argument function `add(a, b)` into a chain of single-argument functions `add(a)(b)`. Each outer call returns a closure remembering the earlier argument, making reusable pre-filled helper functions easy.",
+        `const multiply = (a) => (b) => a * b;
+const triple = multiply(3);
+
+console.log(multiply(3)(4)); // 12
+console.log(triple(5));      // 15`
       ),
       q(
         77,
         "What is function composition?",
-        "Function composition combines multiple small single-purpose functions into a pipeline where the output of one becomes the input of the next (`compose(f, g)(x) = f(g(x))`). It keeps data transformations modular, readable, and easy to test."
+        "Function composition chains small single-job functions together so the output of one flows directly as input into the next (`add1(double(x))`), just like an assembly line.",
+        `const double = (x) => x * 2;
+const addOne = (x) => x + 1;
+const transform = (x) => addOne(double(x));
+
+console.log(transform(5)); // 11`
       ),
       q(
         78,
         "What is a pure function?",
-        "A pure function always returns the same output for identical arguments and causes zero side effects (it never mutates inputs, globals, network state, or DOM). Pure functions are deterministic, cacheable via memoization, and central to React reducers."
+        "A pure function always gives the exact same output for the same inputs and changes nothing outside itself (no API calls, no mutating passed arrays/objects, no global edits). This predictability makes React components and unit tests reliable.",
+        `function calculateTotal(price, tax) {
+  return price + tax; // Deterministic, touches nothing outside
+}
+console.log(calculateTotal(100, 18)); // Always 118`
       ),
       q(
         79,
         "What is an impure function?",
-        "An impure function either depends on external mutable state (such as Date.now() or Math.random()) or causes side effects like mutating arguments, writing to console, mutating the DOM, or making API requests."
+        "An impure function either relies on changing external data (like `Math.random()` or a global variable) or causes side effects like modifying an input object, writing to the DOM, or calling an API.",
+        `let count = 0;
+function incrementGlobal() {
+  count++; // Side effect: mutates outer variable
+  return count;
+}`
       ),
       q(
         80,
         "What is a first-class function?",
-        "First-class functions mean functions in JavaScript are treated like any other value. You can assign a function to a variable, pass it into another function as an argument, return it from a function, and store it inside objects or arrays."
+        "Saying functions are 'first-class' simply means JavaScript treats functions just like normal data—you can save them in variables, put them in arrays, pass them into other functions, and return them from functions.",
+        `const sayHello = () => "Hello!";
+function runTwice(fn) {
+  return fn() + " " + fn();
+}
+console.log(runTwice(sayHello)); // "Hello! Hello!"`
       ),
       q(
         81,
         "What is function hoisting?",
-        "Function hoisting lifts function declarations during the execution context's creation phase so both the identifier and the function body exist before line-by-line execution starts. Function expressions and arrow functions stored in const/let are NOT hoisted as callable functions."
+        "Before running your script line by line, JavaScript scans for `function name(){}` declarations and moves them into memory upfront—which is why you can call declared functions above their definition line (while arrow/expression variables still wait for assignment).",
+        `welcome(); // Works because function declaration is hoisted!
+function welcome() {
+  console.log("Welcome to JS!");
+}`
       ),
       q(
         82,
         "What is the difference between synchronous and asynchronous functions?",
-        "A synchronous function executes top-to-bottom on the call stack and blocks subsequent lines until it finishes returning. An asynchronous function (such as one marked async or wrapping timers/Promises) initiates non-blocking work and returns a Promise while the rest of the script continues."
+        "Synchronous functions run top-to-bottom right now and make the next line wait until they finish. Asynchronous functions (`async` or timer/Promise calls) start work that finishes later in the background, letting the rest of your code keep running smoothly.",
+        `console.log("Sync 1");
+async function getMessage() {
+  return "Async resolved";
+}
+getMessage().then(console.log);
+console.log("Sync 2"); // Runs BEFORE "Async resolved"`
       ),
       q(
         83,
         "What is a generator function?",
-        "A generator function (`function* gen() { yield 1; yield 2; }`) returns an iterator that can pause at each yield expression and resume later via `.next()`. Generators are useful for lazy infinite sequences and custom iteration protocols."
+        "A generator function (`function*`) is a special function you can pause halfway with `yield` and resume later step-by-step using `.next()`, great for generating values lazily on demand.",
+        `function* idMaker() {
+  yield 1;
+  yield 2;
+}
+const gen = idMaker();
+console.log(gen.next().value); // 1
+console.log(gen.next().value); // 2`
       ),
       q(
         84,
         "What is the difference between return and console.log()?",
-        "return outputs a value back to the caller expression and immediately ends the function's execution. console.log() only prints debugging text to the console and leaves the function returning undefined unless return is also used."
+        "`return` sends a usable value back to whoever called the function and exits the function. `console.log()` only prints text on the developer screen for debugging—if a function logs without returning, its result is `undefined`.",
+        `function logOnly(a, b) { console.log(a + b); }
+function giveBack(a, b) { return a + b; }
+
+const r1 = logOnly(2, 3);  // prints 5, but r1 is undefined!
+const r2 = giveBack(2, 3); // r2 is 5`
       ),
     ]
   ),
