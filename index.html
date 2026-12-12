@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,10 +8,31 @@
       name="description"
       content="Interactive React + Tailwind developer interview preparation platform with analogies, visualizers, 30-second pitches, and active recall."
     />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.json" />
+    <script>
+      try {
+        var raw = localStorage.getItem("devprep_hub_react_v1");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          var t = parsed && parsed.theme;
+          var valid = ["dark", "light", "vscode-dark", "vscode-light", "monokai", "monokai-dimmed", "apple-studio-dark", "apple-studio-light", "dracula", "tokyo-night", "github-dark", "nord"];
+          var darks = ["dark", "vscode-dark", "monokai", "monokai-dimmed", "apple-studio-dark", "dracula", "tokyo-night", "github-dark", "nord"];
+          if (t && valid.indexOf(t) !== -1) {
+            document.documentElement.setAttribute("data-theme", t);
+            if (darks.indexOf(t) !== -1) {
+              document.documentElement.classList.add("dark");
+            } else {
+              document.documentElement.classList.remove("dark");
+            }
+          }
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
   </head>

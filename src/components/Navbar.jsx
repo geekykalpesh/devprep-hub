@@ -1,4 +1,7 @@
-import { BrainCircuit, Menu, Moon, Search, Sun, Terminal } from "lucide-react";
+import { BrainCircuit, Maximize2, Menu, Minimize2, Search, Terminal } from "lucide-react";
+import { ThemePicker } from "./ThemePicker";
+
+const FONT_SIZE_ORDER = ["sm", "md", "lg"];
 
 export function Navbar({
   onOpenMenu,
@@ -6,8 +9,18 @@ export function Navbar({
   onOpenSearch,
   onOpenPractice,
   theme,
-  onToggleTheme,
+  onSelectTheme,
+  fontSize = "md",
+  onChangeFontSize,
+  zenMode = false,
+  onToggleZenMode,
 }) {
+  const cycleFontSize = (delta) => {
+    if (!onChangeFontSize) return;
+    const idx = FONT_SIZE_ORDER.indexOf(fontSize);
+    const nextIdx = Math.max(0, Math.min(FONT_SIZE_ORDER.length - 1, idx + delta));
+    onChangeFontSize(FONT_SIZE_ORDER[nextIdx]);
+  };
   return (
     <header className="sticky top-0 z-40 h-15 border-b border-black/15 dark:border-white/20 bg-white/95 dark:bg-black/95 backdrop-blur-md text-black dark:text-white">
       <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-4">
@@ -39,39 +52,64 @@ export function Navbar({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex-1 max-w-md flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black/70 dark:text-white/75 hover:border-black dark:hover:border-white transition-colors text-sm cursor-pointer"
+          className="flex-1 min-w-0 max-w-md flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black/70 dark:text-white/75 hover:border-black dark:hover:border-white transition-colors text-sm cursor-pointer"
         >
           <Search className="w-4 h-4 shrink-0" />
           <span className="flex-1 text-left truncate">
             Search topics, analogies, pitches, questions...
           </span>
-          <kbd className="hidden sm:inline-block text-[11px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 border border-black/15 dark:border-white/20 text-black dark:text-white">
+          <kbd className="hidden md:inline-block text-[11px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 border border-black/15 dark:border-white/20 text-black dark:text-white shrink-0">
             Ctrl K
           </kbd>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
+          <div
+            className="hidden xl:flex items-center rounded-xl border border-black/15 dark:border-white/20 overflow-hidden"
+            role="group"
+            aria-label="Reading font size"
+          >
+            <button
+              type="button"
+              onClick={() => cycleFontSize(-1)}
+              disabled={fontSize === "sm"}
+              title="Decrease font size"
+              className="px-2 py-2 text-[11px] font-bold hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default transition-colors"
+            >
+              A-
+            </button>
+            <span className="h-4 w-px bg-black/15 dark:bg-white/20" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => cycleFontSize(1)}
+              disabled={fontSize === "lg"}
+              title="Increase font size"
+              className="px-2 py-2 text-[12px] font-bold hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default transition-colors"
+            >
+              A+
+            </button>
+          </div>
+
           <button
             type="button"
-            onClick={onOpenPractice}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-85 transition-opacity cursor-pointer"
+            onClick={onToggleZenMode}
+            title={zenMode ? "Exit Focus / Zen mode (show sidebar)" : "Focus / Zen reading mode (hide sidebar)"}
+            aria-label={zenMode ? "Exit focus mode" : "Enter focus mode"}
+            className="hidden lg:inline-flex p-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white cursor-pointer transition-colors"
           >
-            <BrainCircuit className="w-4 h-4" />
-            <span className="hidden sm:inline">Practice Mode</span>
+            {zenMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
 
           <button
             type="button"
-            onClick={onToggleTheme}
-            aria-label="Toggle color theme"
-            className="p-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white cursor-pointer transition-colors"
+            onClick={onOpenPractice}
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-85 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
           >
-            {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-white" />
-            ) : (
-              <Moon className="w-4 h-4 text-black" />
-            )}
+            <BrainCircuit className="w-4 h-4 shrink-0" />
+            <span className="hidden lg:inline">Practice Mode</span>
           </button>
+
+          <ThemePicker theme={theme} onSelectTheme={onSelectTheme} />
         </div>
       </div>
     </header>
