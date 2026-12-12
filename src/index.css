@@ -40,10 +40,852 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.35);
+  background: var(--t-scrollbar, rgba(128, 128, 128, 0.35));
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(128, 128, 128, 0.55);
+  background: var(--t-scrollbar-hover, rgba(128, 128, 128, 0.55));
+}
+
+/* =========================================================================
+   Extra Theme Palettes
+   NOTE: Classic "dark" and "light" themes intentionally have NO overrides
+   so the default theme stays 100% visually unchanged.
+   ========================================================================= */
+
+/* VS Code Dark+ */
+html[data-theme="vscode-dark"] {
+  color-scheme: dark;
+  --t-bg: #1e1e1e;
+  --t-surface: #252526;
+  --t-surface-header: rgba(37, 37, 38, 0.94);
+  --t-surface-subtle: rgba(255, 255, 255, 0.07);
+  --t-surface-hover: rgba(255, 255, 255, 0.1);
+  --t-fg: #d4d4d4;
+  --t-fg-muted: #a6a6a6;
+  --t-fg-subtle: #858585;
+  --t-border: #3c3c3c;
+  --t-border-strong: #007acc;
+  --t-accent: #007acc;
+  --t-accent-fg: #ffffff;
+  --t-code-bg: #181818;
+  --t-code-header: #2d2d2d;
+  --t-code-fg: #9cdcfe;
+  --t-code-border: #3c3c3c;
+  --t-selection: rgba(38, 79, 120, 0.85);
+  --t-backdrop: rgba(0, 0, 0, 0.65);
+  --t-scrollbar: rgba(121, 121, 121, 0.45);
+  --t-scrollbar-hover: rgba(150, 150, 150, 0.7);
+}
+
+/* VS Code Light+ */
+html[data-theme="vscode-light"] {
+  color-scheme: light;
+  --t-bg: #f3f3f3;
+  --t-surface: #ffffff;
+  --t-surface-header: rgba(248, 248, 248, 0.95);
+  --t-surface-subtle: rgba(0, 95, 184, 0.07);
+  --t-surface-hover: rgba(0, 0, 0, 0.05);
+  --t-fg: #24292f;
+  --t-fg-muted: #4b5563;
+  --t-fg-subtle: #6b7280;
+  --t-border: #d0d7de;
+  --t-border-strong: #005fb8;
+  --t-accent: #005fb8;
+  --t-accent-fg: #ffffff;
+  --t-code-bg: #1f2428;
+  --t-code-header: #2b3137;
+  --t-code-fg: #e1e4e8;
+  --t-code-border: #30363d;
+  --t-selection: rgba(0, 95, 184, 0.18);
+  --t-backdrop: rgba(15, 23, 42, 0.45);
+  --t-scrollbar: rgba(100, 116, 139, 0.35);
+  --t-scrollbar-hover: rgba(100, 116, 139, 0.55);
+}
+
+/* Monokai Pro */
+html[data-theme="monokai"] {
+  color-scheme: dark;
+  --t-bg: #272822;
+  --t-surface: #2d2e27;
+  --t-surface-header: rgba(30, 31, 28, 0.94);
+  --t-surface-subtle: rgba(248, 248, 242, 0.07);
+  --t-surface-hover: rgba(166, 226, 46, 0.1);
+  --t-fg: #f8f8f2;
+  --t-fg-muted: #cfcfc2;
+  --t-fg-subtle: #909182;
+  --t-border: #49483e;
+  --t-border-strong: #a6e22e;
+  --t-accent: #a6e22e;
+  --t-accent-fg: #1e1f1c;
+  --t-code-bg: #1e1f1c;
+  --t-code-header: #272822;
+  --t-code-fg: #e6db74;
+  --t-code-border: #49483e;
+  --t-selection: rgba(73, 72, 62, 0.95);
+  --t-backdrop: rgba(20, 21, 18, 0.72);
+  --t-scrollbar: rgba(144, 145, 130, 0.35);
+  --t-scrollbar-hover: rgba(166, 226, 46, 0.55);
+}
+
+/* Monokai Dimmed */
+html[data-theme="monokai-dimmed"] {
+  color-scheme: dark;
+  --t-bg: #1f1f1d;
+  --t-surface: #272724;
+  --t-surface-header: rgba(31, 31, 29, 0.94);
+  --t-surface-subtle: rgba(244, 191, 117, 0.09);
+  --t-surface-hover: rgba(255, 255, 255, 0.07);
+  --t-fg: #c8cbc4;
+  --t-fg-muted: #9fa29a;
+  --t-fg-subtle: #787a73;
+  --t-border: #3f3f39;
+  --t-border-strong: #f4bf75;
+  --t-accent: #f4bf75;
+  --t-accent-fg: #1e1e1c;
+  --t-code-bg: #171715;
+  --t-code-header: #22221f;
+  --t-code-fg: #d7d2a8;
+  --t-code-border: #3f3f39;
+  --t-selection: rgba(244, 191, 117, 0.25);
+  --t-backdrop: rgba(0, 0, 0, 0.7);
+  --t-scrollbar: rgba(140, 140, 130, 0.35);
+  --t-scrollbar-hover: rgba(244, 191, 117, 0.5);
+}
+
+/* Apple CodeStudio Dark (Xcode-inspired) */
+html[data-theme="apple-studio-dark"] {
+  color-scheme: dark;
+  --t-bg: #1c1c1e;
+  --t-surface: #252529;
+  --t-surface-header: rgba(37, 37, 41, 0.88);
+  --t-surface-subtle: rgba(10, 132, 255, 0.12);
+  --t-surface-hover: rgba(255, 255, 255, 0.08);
+  --t-fg: #f5f5f7;
+  --t-fg-muted: #b8b8c0;
+  --t-fg-subtle: #8e8e93;
+  --t-border: #38383e;
+  --t-border-strong: #0a84ff;
+  --t-accent: #0a84ff;
+  --t-accent-fg: #ffffff;
+  --t-code-bg: #161618;
+  --t-code-header: #212125;
+  --t-code-fg: #d8c8ff;
+  --t-code-border: #38383e;
+  --t-selection: rgba(10, 132, 255, 0.35);
+  --t-backdrop: rgba(0, 0, 0, 0.65);
+  --t-scrollbar: rgba(142, 142, 147, 0.4);
+  --t-scrollbar-hover: rgba(142, 142, 147, 0.65);
+}
+
+/* Apple CodeStudio Light (Xcode-inspired) */
+html[data-theme="apple-studio-light"] {
+  color-scheme: light;
+  --t-bg: #f5f5f7;
+  --t-surface: #ffffff;
+  --t-surface-header: rgba(255, 255, 255, 0.88);
+  --t-surface-subtle: rgba(0, 122, 255, 0.08);
+  --t-surface-hover: rgba(0, 0, 0, 0.045);
+  --t-fg: #1d1d1f;
+  --t-fg-muted: #515154;
+  --t-fg-subtle: #6e6e73;
+  --t-border: #d2d2d7;
+  --t-border-strong: #007aff;
+  --t-accent: #007aff;
+  --t-accent-fg: #ffffff;
+  --t-code-bg: #1c1c1e;
+  --t-code-header: #2c2c2e;
+  --t-code-fg: #f5f5f7;
+  --t-code-border: #3a3a3c;
+  --t-selection: rgba(0, 122, 255, 0.18);
+  --t-backdrop: rgba(0, 0, 0, 0.38);
+  --t-scrollbar: rgba(110, 110, 115, 0.35);
+  --t-scrollbar-hover: rgba(110, 110, 115, 0.55);
+}
+
+/* Dracula */
+html[data-theme="dracula"] {
+  color-scheme: dark;
+  --t-bg: #282a36;
+  --t-surface: #21222c;
+  --t-surface-header: rgba(33, 34, 44, 0.94);
+  --t-surface-subtle: rgba(189, 147, 249, 0.1);
+  --t-surface-hover: rgba(189, 147, 249, 0.14);
+  --t-fg: #f8f8f2;
+  --t-fg-muted: #d6d8e5;
+  --t-fg-subtle: #969fbf;
+  --t-border: #44475a;
+  --t-border-strong: #bd93f9;
+  --t-accent: #bd93f9;
+  --t-accent-fg: #191a21;
+  --t-code-bg: #1e1f29;
+  --t-code-header: #282a36;
+  --t-code-fg: #f8f8f2;
+  --t-code-border: #44475a;
+  --t-selection: rgba(68, 71, 90, 0.95);
+  --t-backdrop: rgba(16, 17, 22, 0.72);
+  --t-scrollbar: rgba(98, 114, 164, 0.45);
+  --t-scrollbar-hover: rgba(189, 147, 249, 0.65);
+}
+
+/* Tokyo Night */
+html[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --t-bg: #1a1b26;
+  --t-surface: #24283b;
+  --t-surface-header: rgba(26, 27, 38, 0.92);
+  --t-surface-subtle: rgba(122, 162, 247, 0.1);
+  --t-surface-hover: rgba(122, 162, 247, 0.14);
+  --t-fg: #c0caf5;
+  --t-fg-muted: #a9b1d6;
+  --t-fg-subtle: #787c99;
+  --t-border: #3b4261;
+  --t-border-strong: #7aa2f7;
+  --t-accent: #7aa2f7;
+  --t-accent-fg: #15161e;
+  --t-code-bg: #16161e;
+  --t-code-header: #1f2335;
+  --t-code-fg: #c0caf5;
+  --t-code-border: #3b4261;
+  --t-selection: rgba(40, 52, 87, 0.95);
+  --t-backdrop: rgba(12, 13, 20, 0.74);
+  --t-scrollbar: rgba(86, 95, 137, 0.45);
+  --t-scrollbar-hover: rgba(122, 162, 247, 0.65);
+}
+
+/* GitHub Dark */
+html[data-theme="github-dark"] {
+  color-scheme: dark;
+  --t-bg: #0d1117;
+  --t-surface: #161b22;
+  --t-surface-header: rgba(22, 27, 34, 0.94);
+  --t-surface-subtle: rgba(88, 166, 255, 0.08);
+  --t-surface-hover: rgba(255, 255, 255, 0.07);
+  --t-fg: #e6edf3;
+  --t-fg-muted: #b1bac4;
+  --t-fg-subtle: #8b949e;
+  --t-border: #30363d;
+  --t-border-strong: #58a6ff;
+  --t-accent: #58a6ff;
+  --t-accent-fg: #0d1117;
+  --t-code-bg: #090d13;
+  --t-code-header: #161b22;
+  --t-code-fg: #e6edf3;
+  --t-code-border: #30363d;
+  --t-selection: rgba(56, 139, 253, 0.35);
+  --t-backdrop: rgba(1, 4, 9, 0.72);
+  --t-scrollbar: rgba(110, 118, 129, 0.4);
+  --t-scrollbar-hover: rgba(139, 148, 158, 0.65);
+}
+
+/* Nord */
+html[data-theme="nord"] {
+  color-scheme: dark;
+  --t-bg: #2e3440;
+  --t-surface: #3b4252;
+  --t-surface-header: rgba(46, 52, 64, 0.94);
+  --t-surface-subtle: rgba(136, 192, 208, 0.1);
+  --t-surface-hover: rgba(216, 222, 233, 0.08);
+  --t-fg: #eceff4;
+  --t-fg-muted: #d8dee9;
+  --t-fg-subtle: #9aa5b8;
+  --t-border: #4c566a;
+  --t-border-strong: #88c0d0;
+  --t-accent: #88c0d0;
+  --t-accent-fg: #242933;
+  --t-code-bg: #242933;
+  --t-code-header: #2e3440;
+  --t-code-fg: #e5e9f0;
+  --t-code-border: #4c566a;
+  --t-selection: rgba(136, 192, 208, 0.28);
+  --t-backdrop: rgba(24, 28, 36, 0.72);
+  --t-scrollbar: rgba(76, 86, 106, 0.6);
+  --t-scrollbar-hover: rgba(136, 192, 208, 0.65);
+}
+
+/* =========================================================================
+   Scoped Theme Application (only active for non-default themes)
+   ========================================================================= */
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) body {
+  background-color: var(--t-bg);
+  color: var(--t-fg);
+}
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) ::selection {
+  background-color: var(--t-selection);
+}
+
+/* Dark custom themes */
+html.dark[data-theme]:not([data-theme="dark"]) header {
+  background-color: var(--t-surface-header);
+  border-color: var(--t-border);
+  color: var(--t-fg);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) aside {
+  background-color: var(--t-surface);
+  border-color: var(--t-border);
+  color: var(--t-fg);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-black {
+  background-color: var(--t-surface);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-black\/95 {
+  background-color: var(--t-surface-header);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .bg-black\/75,
+html.dark[data-theme]:not([data-theme="dark"]) .bg-black\/80 {
+  background-color: var(--t-backdrop);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-white {
+  background-color: var(--t-accent);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-white\/5,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-white\/10,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-white\/15 {
+  background-color: var(--t-surface-subtle);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:hover\:bg-white\/10:hover {
+  background-color: var(--t-surface-hover);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white {
+  color: var(--t-fg);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-black {
+  color: var(--t-accent-fg);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/80,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/75,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/70 {
+  color: var(--t-fg-muted);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/65,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/60,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/50,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/45,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:text-white\/40 {
+  color: var(--t-fg-subtle);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:placeholder\:text-white\/50::placeholder {
+  color: var(--t-fg-subtle);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:border-white\/15,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:border-white\/20,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:border-white\/25,
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:border-white\/30 {
+  border-color: var(--t-border);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:border-white {
+  border-color: var(--t-accent);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:hover\:border-white:hover {
+  border-color: var(--t-border-strong);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:hover\:text-white:hover {
+  color: var(--t-fg);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:ring-white\/30 {
+  --tw-ring-color: var(--t-border-strong);
+}
+
+/* Primary/active buttons keep crisp accent text */
+html.dark[data-theme]:not([data-theme="dark"]) .dark\:bg-white.dark\:text-black {
+  color: var(--t-accent-fg);
+}
+
+html.dark[data-theme]:not([data-theme="dark"]) .theme-popover {
+  background-color: var(--t-surface);
+  border-color: var(--t-border);
+}
+
+/* Light custom themes */
+html:not(.dark)[data-theme]:not([data-theme="light"]) header {
+  background-color: var(--t-surface-header);
+  border-color: var(--t-border);
+  color: var(--t-fg);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) aside {
+  background-color: var(--t-surface);
+  border-color: var(--t-border);
+  color: var(--t-fg);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-white {
+  background-color: var(--t-surface);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-white\/95 {
+  background-color: var(--t-surface-header);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-black\/75,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-black\/80 {
+  background-color: var(--t-backdrop);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-black:not(.code-block):not(.code-block-header):not(.code-block-btn) {
+  background-color: var(--t-accent);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-black\/5,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-black\/10 {
+  background-color: var(--t-surface-subtle);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .hover\:bg-black\/5:hover {
+  background-color: var(--t-surface-hover);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black {
+  color: var(--t-fg);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/85,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/80,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/75,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/70 {
+  color: var(--t-fg-muted);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/65,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/60,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/50,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/45,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .text-black\/40 {
+  color: var(--t-fg-subtle);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .placeholder\:text-black\/50::placeholder {
+  color: var(--t-fg-subtle);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .border-black\/10,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .border-black\/15,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .border-black\/20,
+html:not(.dark)[data-theme]:not([data-theme="light"]) .border-black\/25 {
+  border-color: var(--t-border);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .border-black {
+  border-color: var(--t-accent);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .hover\:border-black:hover {
+  border-color: var(--t-border-strong);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .hover\:text-black:hover {
+  color: var(--t-fg);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .ring-black\/25 {
+  --tw-ring-color: var(--t-border-strong);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .bg-black:not(.code-block).text-white {
+  color: var(--t-accent-fg);
+}
+
+html:not(.dark)[data-theme]:not([data-theme="light"]) .theme-popover {
+  background-color: var(--t-surface);
+  border-color: var(--t-border);
+}
+
+/* Code blocks adapt beautifully to every extra theme */
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block {
+  background-color: var(--t-code-bg);
+  border-color: var(--t-code-border);
+  color: var(--t-code-fg);
+}
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block-header {
+  background-color: var(--t-code-header);
+  border-color: var(--t-code-border);
+}
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block-header,
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block-header .text-white {
+  color: var(--t-code-fg);
+}
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block-lang {
+  border-color: var(--t-code-border);
+  color: var(--t-code-fg);
+  opacity: 0.85;
+}
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block-btn {
+  background-color: var(--t-code-bg);
+  border-color: var(--t-code-border);
+  color: var(--t-code-fg);
+}
+
+html[data-theme]:not([data-theme="dark"]):not([data-theme="light"]) .code-block-btn:hover {
+  background-color: var(--t-accent);
+  border-color: var(--t-accent);
+  color: var(--t-accent-fg);
+}
+
+/* =========================================================================
+   Colorful Syntax Highlighting Tokens (Per-Theme Authentic Palettes)
+   ========================================================================= */
+
+:root,
+html[data-theme="dark"],
+html[data-theme="light"] {
+  --tok-comment: #6b7280;
+  --tok-keyword: #c084fc;
+  --tok-string: #34d399;
+  --tok-number: #fbbf24;
+  --tok-function: #60a5fa;
+  --tok-type: #22d3ee;
+  --tok-property: #f9a8d4;
+  --tok-tag: #fb7185;
+  --tok-operator: #94a3b8;
+  --tok-punctuation: #9ca3af;
+}
+
+/* VS Code Dark+ */
+html[data-theme="vscode-dark"] {
+  --tok-comment: #6a9955;
+  --tok-keyword: #569cd6;
+  --tok-string: #ce9178;
+  --tok-number: #b5cea8;
+  --tok-function: #dcdcaa;
+  --tok-type: #4ec9b0;
+  --tok-property: #9cdcfe;
+  --tok-tag: #4ec9b0;
+  --tok-operator: #d4d4d4;
+  --tok-punctuation: #808080;
+}
+
+/* VS Code Light+ (rich dark code block) */
+html[data-theme="vscode-light"] {
+  --tok-comment: #6a737d;
+  --tok-keyword: #f97583;
+  --tok-string: #9ecbff;
+  --tok-number: #79b8ff;
+  --tok-function: #b392f0;
+  --tok-type: #ffab70;
+  --tok-property: #85e89d;
+  --tok-tag: #85e89d;
+  --tok-operator: #f97583;
+  --tok-punctuation: #959da5;
+}
+
+/* Monokai Pro */
+html[data-theme="monokai"] {
+  --tok-comment: #75715e;
+  --tok-keyword: #f92672;
+  --tok-string: #e6db74;
+  --tok-number: #ae81ff;
+  --tok-function: #a6e22e;
+  --tok-type: #66d9ef;
+  --tok-property: #fd971f;
+  --tok-tag: #f92672;
+  --tok-operator: #f92672;
+  --tok-punctuation: #f8f8f2;
+}
+
+/* Monokai Dimmed */
+html[data-theme="monokai-dimmed"] {
+  --tok-comment: #777c72;
+  --tok-keyword: #f2777a;
+  --tok-string: #99cc99;
+  --tok-number: #f99157;
+  --tok-function: #cc99cc;
+  --tok-type: #66cccc;
+  --tok-property: #ffcc66;
+  --tok-tag: #f2777a;
+  --tok-operator: #d3d0c8;
+  --tok-punctuation: #a09f93;
+}
+
+/* Apple CodeStudio Dark (Xcode Dark) */
+html[data-theme="apple-studio-dark"] {
+  --tok-comment: #6c7986;
+  --tok-keyword: #fc5fa3;
+  --tok-string: #fc6a5d;
+  --tok-number: #d0bf69;
+  --tok-function: #67b7a4;
+  --tok-type: #a167e6;
+  --tok-property: #9ef1dd;
+  --tok-tag: #5dd8ff;
+  --tok-operator: #f5f5f7;
+  --tok-punctuation: #a1a1aa;
+}
+
+/* Apple CodeStudio Light (Xcode-inspired dark code panel) */
+html[data-theme="apple-studio-light"] {
+  --tok-comment: #8e8e93;
+  --tok-keyword: #ff7ab2;
+  --tok-string: #ff8170;
+  --tok-number: #d9c97c;
+  --tok-function: #78c2b3;
+  --tok-type: #cda1ff;
+  --tok-property: #6bdfff;
+  --tok-tag: #6bdfff;
+  --tok-operator: #f5f5f7;
+  --tok-punctuation: #aeaeb2;
+}
+
+/* Dracula */
+html[data-theme="dracula"] {
+  --tok-comment: #6272a4;
+  --tok-keyword: #ff79c6;
+  --tok-string: #f1fa8c;
+  --tok-number: #bd93f9;
+  --tok-function: #50fa7b;
+  --tok-type: #8be9fd;
+  --tok-property: #ffb86c;
+  --tok-tag: #ff79c6;
+  --tok-operator: #ff79c6;
+  --tok-punctuation: #f8f8f2;
+}
+
+/* Tokyo Night */
+html[data-theme="tokyo-night"] {
+  --tok-comment: #565f89;
+  --tok-keyword: #bb9af7;
+  --tok-string: #9ece6a;
+  --tok-number: #ff9e64;
+  --tok-function: #7aa2f7;
+  --tok-type: #2ac3de;
+  --tok-property: #73daca;
+  --tok-tag: #f7768e;
+  --tok-operator: #89ddff;
+  --tok-punctuation: #a9b1d6;
+}
+
+/* GitHub Dark */
+html[data-theme="github-dark"] {
+  --tok-comment: #8b949e;
+  --tok-keyword: #ff7b72;
+  --tok-string: #a5d6ff;
+  --tok-number: #79c0ff;
+  --tok-function: #d2a8ff;
+  --tok-type: #ffa657;
+  --tok-property: #7ee787;
+  --tok-tag: #7ee787;
+  --tok-operator: #ff7b72;
+  --tok-punctuation: #c9d1d9;
+}
+
+/* Nord */
+html[data-theme="nord"] {
+  --tok-comment: #616e88;
+  --tok-keyword: #81a1c1;
+  --tok-string: #a3be8c;
+  --tok-number: #b48ead;
+  --tok-function: #88c0d0;
+  --tok-type: #8fbcbb;
+  --tok-property: #ebcb8b;
+  --tok-tag: #81a1c1;
+  --tok-operator: #81a1c1;
+  --tok-punctuation: #d8dee9;
+}
+
+.code-block pre,
+.code-block code {
+  font-variant-ligatures: contextual;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.code-block {
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.35);
+}
+
+.code-block .code-line:hover {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+.code-block .tok-comment {
+  color: var(--tok-comment);
+  font-style: italic;
+}
+
+.code-block .tok-keyword {
+  color: var(--tok-keyword);
+  font-weight: 700;
+}
+
+.code-block .tok-string {
+  color: var(--tok-string);
+  font-weight: 500;
+}
+
+.code-block .tok-number {
+  color: var(--tok-number);
+  font-weight: 600;
+}
+
+.code-block .tok-function {
+  color: var(--tok-function);
+  font-weight: 600;
+}
+
+.code-block .tok-type {
+  color: var(--tok-type);
+  font-weight: 600;
+}
+
+.code-block .tok-property {
+  color: var(--tok-property);
+  font-weight: 600;
+}
+
+.code-block .tok-tag {
+  color: var(--tok-tag);
+  font-weight: 600;
+}
+
+.code-block .tok-operator {
+  color: var(--tok-operator);
+  font-weight: 600;
+}
+
+.code-block .tok-punctuation {
+  color: var(--tok-punctuation);
+}
+
+.code-block .code-line-num {
+  color: var(--tok-comment);
+  opacity: 0.55;
+}
+
+/* Interactive Runner & Console Output */
+.code-block-run {
+  background-color: var(--t-accent, #22c55e);
+  color: var(--t-accent-fg, #052e16);
+  border: 1px solid transparent;
+}
+
+.code-block-run:hover {
+  opacity: 0.88;
+}
+
+.code-block-btn.is-active {
+  border-color: var(--t-accent, #60a5fa);
+  color: var(--t-accent, #60a5fa);
+}
+
+.code-editor-wrap {
+  min-height: 7rem;
+}
+
+.code-editor-highlight {
+  font-variant-ligatures: contextual;
+  font-feature-settings: "liga" 1, "calt" 1;
+  tab-size: 2;
+}
+
+.code-editor {
+  color: transparent;
+  caret-color: var(--t-accent, #22c55e);
+  font-variant-ligatures: contextual;
+  font-feature-settings: "liga" 1, "calt" 1;
+  tab-size: 2;
+  letter-spacing: 0;
+}
+
+.code-editor::selection {
+  background-color: var(--t-selection, rgba(59, 130, 246, 0.35));
+  color: transparent;
+}
+
+.code-editor-hint {
+  color: var(--tok-comment);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.code-output {
+  border-color: var(--t-code-border, rgba(255, 255, 255, 0.16));
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.code-output-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--t-code-fg, #e2e8f0);
+  opacity: 0.88;
+}
+
+.code-status-ok {
+  background-color: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
+
+.code-status-running {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.code-status-err {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.code-status-warn {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.code-log-log {
+  color: var(--t-code-fg, #e2e8f0);
+}
+
+.code-log-info {
+  color: #4ade80;
+}
+
+.code-log-warn {
+  color: #fbbf24;
+}
+
+.code-log-error {
+  color: #f87171;
+}
+
+/* Reading Font Size Scaling */
+html[data-font-size="sm"] main article {
+  font-size: 0.92rem;
+}
+
+html[data-font-size="sm"] .code-block pre {
+  font-size: 13.5px;
+}
+
+html[data-font-size="lg"] main article {
+  font-size: 1.08rem;
+}
+
+html[data-font-size="lg"] .code-block pre {
+  font-size: 16.5px;
+}
+
+/* Subtle transition when switching themes */
+html[data-theme] body,
+html[data-theme] header,
+html[data-theme] aside,
+html[data-theme] main section,
+html[data-theme] .code-block {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }

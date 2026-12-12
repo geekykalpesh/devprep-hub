@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, HardDrive, LayoutDashboard, Sparkles, X } from "lucide-react";
+import { ChevronDown, ChevronRight, HardDrive, LayoutDashboard, Sparkles, Target, TerminalSquare, X } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES, SUBJECTS } from "../data/curriculum";
 import { SubjectIcon } from "./SubjectIcon";
@@ -12,6 +12,8 @@ export function Sidebar({
   onCloseMobile,
   onSelectDashboard,
   onSelectPractice,
+  onSelectPlayground,
+  onSelectMock,
   onSelectTopic,
 }) {
   const [expandedSubjects, setExpandedSubjects] = useState({});
@@ -77,6 +79,38 @@ export function Sidebar({
           >
             <Sparkles className="w-4 h-4" />
             <span>Interview Practice</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectMock?.();
+              onCloseMobile();
+            }}
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+              activeView === "mock"
+                ? "bg-black text-white dark:bg-white dark:text-black"
+                : "text-black/80 dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/10"
+            }`}
+          >
+            <Target className="w-4 h-4" />
+            <span>Mock Interview</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectPlayground?.();
+              onCloseMobile();
+            }}
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+              activeView === "playground"
+                ? "bg-black text-white dark:bg-white dark:text-black"
+                : "text-black/80 dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/10"
+            }`}
+          >
+            <TerminalSquare className="w-4 h-4" />
+            <span>Code Playground</span>
           </button>
         </div>
 

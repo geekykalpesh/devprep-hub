@@ -17,6 +17,7 @@ import { Fragment, useState } from "react";
 import { SUBJECTS } from "../data/curriculum";
 import { CodeBlock } from "./CodeBlock";
 import { MediaSlot } from "./MediaSlot";
+import { PitchCoach, TopicJumpBar, TopicNotes } from "./TopicExtras";
 import { TopicVisualizer } from "./Visualizers";
 
 function JsTopicProse({
@@ -26,10 +27,17 @@ function JsTopicProse({
   nextTopic,
   isCompleted,
   isBookmarked,
+  note,
+  onSaveNote,
   onToggleCompleted,
   onToggleBookmark,
   onSelectTopic,
 }) {
+  const jumpItems = (topic.questions || []).map((item, idx) => {
+    const num = typeof item === "object" && item.num ? item.num : idx + 1;
+    const question = typeof item === "string" ? item : item.question;
+    return { id: `q-${num}-${idx}`, label: `${num}. ${question}` };
+  });
   return (
     <article className="max-w-3xl mx-auto space-y-6 animate-fade-in-up text-black dark:text-white">
       {/* Minimal Header Metadata & Actions */}
@@ -62,6 +70,8 @@ function JsTopicProse({
         {topic.title}
       </h1>
 
+      <TopicJumpBar items={jumpItems} />
+
       {/* Questions / Q&A — Plain monochrome paragraphs with optional table and code example */}
       <section className="space-y-5 leading-relaxed">
         {(topic.questions || []).map((item, idx) => {
@@ -72,8 +82,11 @@ function JsTopicProse({
           const code = typeof item === "string" ? "" : item.code;
           return (
             <Fragment key={idx}>
-              <p className="text-[15px] text-black dark:text-white space-y-1">
-                <strong className="block text-black dark:text-white">
+              <p
+                id={`q-${num}-${idx}`}
+                className="scroll-mt-20 text-[16px] leading-7 text-black dark:text-white space-y-1.5"
+              >
+                <strong className="block text-[17px] font-bold tracking-tight text-black dark:text-white">
                   {num}. {question}
                 </strong>
                 {answer && <span className="block mt-1">{answer}</span>}
@@ -124,6 +137,8 @@ function JsTopicProse({
         })}
       </section>
 
+      <TopicNotes topicId={topic.id} initialNote={note} onSaveNote={onSaveNote} />
+
       {/* Simple Prev / Next Text Links */}
       <nav className="pt-5 border-t border-black/15 dark:border-white/20 flex items-center justify-between gap-4 text-sm">
         {prevTopic ? (
@@ -159,6 +174,8 @@ export function TopicReader({
   nextTopic,
   isCompleted,
   isBookmarked,
+  note = "",
+  onSaveNote,
   onToggleCompleted,
   onToggleBookmark,
   onSelectTopic,
@@ -179,6 +196,8 @@ export function TopicReader({
         nextTopic={nextTopic}
         isCompleted={isCompleted}
         isBookmarked={isBookmarked}
+        note={note}
+        onSaveNote={onSaveNote}
         onToggleCompleted={onToggleCompleted}
         onToggleBookmark={onToggleBookmark}
         onSelectTopic={onSelectTopic}
@@ -502,10 +521,13 @@ export function TopicReader({
           </div>
 
           {topic.interviewPitch && (
-            <div className="rounded-2xl p-5 border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-1.5">
-                <Mic className="w-4 h-4" />
-                <span>How to Explain This in an Interview (30-Second Pitch)</span>
+            <div className="rounded-2xl p-5 border border-black/20 dark:border-white/25 bg-black/5 dark:bg-white/5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white">
+                  <Mic className="w-4 h-4" />
+                  <span>How to Explain This in an Interview (30-Second Pitch)</span>
+                </div>
+                <PitchCoach text={topic.interviewPitch} />
               </div>
               <p className="text-sm sm:text-base text-black dark:text-white leading-relaxed italic">
                 "{topic.interviewPitch}"
@@ -559,6 +581,8 @@ export function TopicReader({
           )}
         </section>
       )}
+
+      <TopicNotes topicId={topic.id} initialNote={note} onSaveNote={onSaveNote} />
 
       {/* Prev / Next Topic Pagination */}
       <nav className="pt-6 border-t border-black/15 dark:border-white/20 grid grid-cols-1 sm:grid-cols-2 gap-3">
