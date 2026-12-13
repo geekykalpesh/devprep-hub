@@ -1,4 +1,5 @@
-import { BrainCircuit, Maximize2, Menu, Minimize2, Search, Terminal } from "lucide-react";
+import { BrainCircuit, Maximize2, Menu, Minimize2, Search } from "lucide-react";
+import { DevPrepMark } from "./Logo";
 import { ThemePicker } from "./ThemePicker";
 
 const FONT_SIZE_ORDER = ["sm", "md", "lg"];
@@ -39,8 +40,8 @@ export function Navbar({
             onClick={onGoHome}
             className="flex items-center gap-2.5 text-left cursor-pointer group"
           >
-            <span className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black grid place-items-center group-hover:scale-105 transition-transform">
-              <Terminal className="w-4 h-4" />
+            <span className="w-9 h-9 text-black dark:text-white grid place-items-center group-hover:scale-105 transition-transform">
+              <DevPrepMark className="w-9 h-9" />
             </span>
             <span className="font-bold tracking-tight text-base text-black dark:text-white">DevPrep Hub</span>
             <span className="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-black dark:text-white border border-black/15 dark:border-white/20">
