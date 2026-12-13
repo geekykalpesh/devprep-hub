@@ -1,49 +1,31 @@
-export function makeSqlTopic({
-  num,
-  slug,
-  module,
-  title,
-  difficulty = "Beginner",
-  readTime = "5 min",
-  tags = [],
-  simpleAnalogy,
-  interviewPitch,
-  definition,
-  whyItMatters,
-  flowSteps,
-  syntaxTitle,
-  code,
-  expectedOutput,
-  codeWalkthrough = [],
-  practicalUseCases = [],
-  commonMistakes = [],
-  practiceQuestions = [],
-  interviewQuestions = [],
-}) {
+export function sq(num, question, answer, codeOrTable, tableArg) {
+  const code = typeof codeOrTable === "string" ? codeOrTable : undefined;
+  const table = typeof codeOrTable === "object" && codeOrTable?.headers ? codeOrTable : tableArg;
   return {
-    id: `sql-${String(num).padStart(3, "0")}-${slug}`,
+    num,
+    question,
+    answer,
+    ...(code ? { code } : {}),
+    ...(table ? { table } : {}),
+  };
+}
+
+export function makeSqlTopic(num, slug, title, difficulty, tags, questions) {
+  return {
+    id: `sql-${String(num).padStart(2, "0")}-${slug}`,
     subjectId: "sql",
-    module,
     title: `${num}. ${title}`,
     difficulty,
-    readTime,
+    readTime: "5 min",
     tags: ["sql", "postgresql", ...tags],
-    updatedAt: "2026-12-07",
-    simpleAnalogy,
-    interviewPitch,
-    definition,
-    whyItMatters,
-    flowSteps,
-    codeExample: {
-      title: syntaxTitle || `${title} — PostgreSQL Syntax & Example`,
-      language: "sql",
-      code,
-    },
-    expectedOutput,
-    codeWalkthrough,
-    practicalUseCases,
-    commonMistakes,
-    practiceQuestions,
-    interviewQuestions,
+    simpleAnalogy: "",
+    interviewPitch: "",
+    questions,
+    interviewQuestions: questions.map((item) => ({
+      difficulty,
+      category: title,
+      question: `${item.num}. ${item.question}`,
+      answer: item.answer,
+    })),
   };
 }

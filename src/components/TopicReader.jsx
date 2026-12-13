@@ -127,8 +127,40 @@ function JsTopicProse({
               )}
               {code && (
                 <CodeBlock
-                  title="Example"
-                  language={topic.subjectId === "react" ? "jsx" : "javascript"}
+                  title={
+                    topic.subjectId === "sql"
+                      ? "SQL Query"
+                      : topic.subjectId === "dbms"
+                        ? "SQL / Schema Example"
+                        : topic.subjectId === "prisma"
+                          ? "Prisma Example"
+                          : topic.subjectId === "mongodb"
+                            ? "MongoDB Query"
+                            : topic.subjectId === "typescript"
+                              ? "TypeScript Example"
+                              : topic.subjectId === "nodejs"
+                                ? "Node.js Example"
+                                : topic.subjectId === "express"
+                                  ? "Express Example"
+                                  : topic.subjectId === "rest-api"
+                                    ? "HTTP / REST Example"
+                                    : topic.subjectId === "authentication"
+                                      ? "Auth / Security Example"
+                                      : topic.subjectId === "redis-realtime"
+                                        ? "Redis / Real-Time Example"
+                                        : "Example"
+                  }
+                  language={
+                    topic.subjectId === "sql" || topic.subjectId === "dbms"
+                      ? "sql"
+                      : topic.subjectId === "prisma"
+                        ? "prisma"
+                        : topic.subjectId === "react"
+                          ? "jsx"
+                          : topic.subjectId === "typescript"
+                            ? "typescript"
+                            : "javascript"
+                  }
                   code={code}
                 />
               )}
